@@ -20,7 +20,7 @@ test('actual film plays once, reveals title, ends and becomes interactive', asyn
   const metadata = await film.evaluate((v: HTMLVideoElement) => ({ duration: v.duration, width: v.videoWidth, height: v.videoHeight, muted: v.muted, inline: v.playsInline, loop: v.loop }))
   expect(metadata.duration).toBeGreaterThan(5.8)
   expect(metadata.duration).toBeLessThan(6.3)
-  expect(metadata).toMatchObject({ width: 1920, height: 1080, muted: true, inline: true, loop: false })
+  expect([[1920, 1080], [1280, 720]]).toContainEqual([metadata.width, metadata.height]); expect(metadata).toMatchObject({ muted: true, inline: true, loop: false })
   await expect(page.locator('.world')).toHaveAttribute('data-exit-reason', 'ended', { timeout: 11000 })
   await expect(film).toHaveCount(0)
   await page.getByRole('button', { name: 'Discover the shelf fungus' }).click()

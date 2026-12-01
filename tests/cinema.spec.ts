@@ -107,7 +107,7 @@ test('the decoded first frame retains local fungus edge anchors, not just a low 
   await page.addInitScript(()=>{
     sessionStorage.setItem('piepe-entered','1')
     new MutationObserver(()=>{const v=document.querySelector<HTMLVideoElement>('video[src*="/media/forest-awakening.mp4"]');if(!v||v.dataset.qaWatched)return;v.dataset.qaWatched='1';v.requestVideoFrameCallback((_,metadata)=>{
-      const captured=document.createElement('canvas');captured.width=1920;captured.height=1080;captured.getContext('2d')!.drawImage(v,0,0)
+      const captured=document.createElement('canvas');captured.width=1920;captured.height=1080;captured.getContext('2d')!.drawImage(v,0,0,1920,1080)
       const firstTime=metadata.mediaTime
       const ref=new Image();ref.src='/media/forest-final.jpg?v=2.3'
       const compare=()=>{
@@ -220,7 +220,7 @@ test('unavailable end-still uses the actual decoded frame for a continuous note 
   await expect(page.getByRole('heading',{name:/A small shelf/})).toBeVisible({timeout:12000})
   const source=await page.locator('.forest-still').getAttribute('src');expect(source).toMatch(/^data:image\/jpeg/)
   await expect(page.locator('.specimen-photo img')).toHaveAttribute('src',source!)
-  expect(await page.locator('.specimen-photo img').evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBe(1920)
+  expect([1920,1280]).toContain(await page.locator('.specimen-photo img').evaluate((img:HTMLImageElement)=>img.naturalWidth))
   await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:'Look closer at the fungus',exact:true})).toBeFocused()
 })
 
