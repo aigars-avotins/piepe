@@ -11,3 +11,5 @@ production-results/
 
 review-results/
 qa-run/
+lighthouse-results/
+.lighthouseci/
