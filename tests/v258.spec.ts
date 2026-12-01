@@ -149,7 +149,7 @@ test('2.5.8 audio is gesture-gated, depth-reactive and shares one real source th
   const requests:string[]=[];page.on('request',r=>{if(r.url().includes('forest-ambience.mp3'))requests.push(r.url())})
   await page.goto('/en/');await expect(page.locator('.world')).not.toHaveClass(/prerendered/);expect((await graphState(page)).contexts).toBe(0);expect(requests).toEqual([])
   await page.evaluate(()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'a',bubbles:true})));expect((await graphState(page)).contexts).toBe(0)
-  await page.locator('.site-header a[lang=lv]').click();await expect(page.getByRole('button',{name:messages.lv.muteSound,exact:true})).toHaveAttribute('data-audio-state','playing',{timeout:10000})
+  await page.locator('.site-header a[lang=lv]').click();await expect(page.getByRole('button',{name:messages.lv.forestSound,pressed:true})).toHaveAttribute('data-audio-state','playing',{timeout:10000})
   expect(await graphState(page)).toMatchObject({contexts:1,filters:1,gains:1,sources:1,destinations:['filter'],loop:true});expect((await graphState(page)).duration).toBeGreaterThan(59)
   await page.locator('#understory').evaluate(e=>e.scrollIntoView({block:'start',behavior:'instant'}));await expect(page.locator('.world')).toHaveAttribute('data-scene','understory')
   await expect.poll(async()=>(await graphState(page)).frequency!).toBeLessThan(12000);const enclosed=(await graphState(page)).frequency!
@@ -161,12 +161,12 @@ test('2.5.8 audio is gesture-gated, depth-reactive and shares one real source th
   await expect.poll(async()=>(await graphState(page)).state).toBe('suspended')
   await page.evaluate(()=>{Reflect.deleteProperty(document,'hidden');document.dispatchEvent(new Event('visibilitychange'))})
   await expect.poll(async()=>(await graphState(page)).state).toBe('running');expect((await graphState(page)).sources).toBe(1);expect(requests).toHaveLength(1)
-  await page.getByRole('button',{name:messages.lv.muteSound,exact:true}).click();await expect.poll(async()=>(await graphState(page)).state).toBe('suspended')
-  await page.reload();await expect(page.getByRole('button',{name:messages.lv.enableSound,exact:true})).toHaveAttribute('data-audio-state','muted');expect((await graphState(page)).contexts).toBe(0)
+  await page.getByRole('button',{name:messages.lv.forestSound,pressed:true}).click();await expect.poll(async()=>(await graphState(page)).state).toBe('suspended')
+  await page.reload();await expect(page.getByRole('button',{name:messages.lv.forestSound,pressed:false})).toHaveAttribute('data-audio-state','muted');expect((await graphState(page)).contexts).toBe(0)
 })
 
 test('2.5.8 unsupported low-pass processing falls back to the unchanged native recording',async({page})=>{
-  await audioProbe(page,true);await page.goto('/en/');await page.locator('.site-header a[lang=lv]').click();await expect(page.getByRole('button',{name:messages.lv.muteSound,exact:true})).toHaveAttribute('data-audio-state','playing',{timeout:10000})
+  await audioProbe(page,true);await page.goto('/en/');await page.locator('.site-header a[lang=lv]').click();await expect(page.getByRole('button',{name:messages.lv.forestSound,pressed:true})).toHaveAttribute('data-audio-state','playing',{timeout:10000})
   expect(await graphState(page)).toMatchObject({contexts:1,filters:0,gains:1,sources:1,destinations:['gain'],loop:true});expect((await graphState(page)).duration).toBeGreaterThan(59)
 })
 
@@ -180,11 +180,11 @@ test('2.5.8 unavailable Web Audio retains real gesture-gated native recording pl
   })
   const state=()=>page.evaluate(()=>{const r=(window as unknown as {forestRecording258:HTMLAudioElement[]}).forestRecording258;return{count:r.length,time:r[0]?.currentTime,paused:r[0]?.paused,loop:r[0]?.loop,duration:r[0]?.duration,volume:r[0]?.volume,src:r[0]?.currentSrc}})
   await page.goto('/en/');await expect(page.locator('.world')).not.toHaveClass(/prerendered/);expect((await state()).count).toBe(0)
-  await page.locator('.site-header a[lang=lv]').click();await expect(page.getByRole('button',{name:messages.lv.muteSound,exact:true})).toHaveAttribute('data-audio-state','playing',{timeout:10000})
+  await page.locator('.site-header a[lang=lv]').click();await expect(page.getByRole('button',{name:messages.lv.forestSound,pressed:true})).toHaveAttribute('data-audio-state','playing',{timeout:10000})
   await expect.poll(async()=>(await state()).time!).toBeGreaterThan(.2);const first=await state();expect(first).toMatchObject({count:1,paused:false,loop:true,volume:.22});expect(first.duration).toBeGreaterThan(59);expect(first.src).toContain('/audio/forest-ambience.mp3')
   await expect.poll(async()=>(await state()).time!).toBeGreaterThan(first.time!+.2)
-  await page.getByRole('button',{name:messages.lv.muteSound,exact:true}).click();expect((await state()).paused).toBe(true)
-  await page.getByRole('button',{name:messages.lv.enableSound,exact:true}).click();await expect.poll(async()=>(await state()).time!).toBeGreaterThan(first.time!+.3);expect((await state()).count).toBe(1)
+  await page.getByRole('button',{name:messages.lv.forestSound,pressed:true}).click();expect((await state()).paused).toBe(true)
+  await page.getByRole('button',{name:messages.lv.forestSound,pressed:false}).click();await expect.poll(async()=>(await state()).time!).toBeGreaterThan(first.time!+.3);expect((await state()).count).toBe(1)
 })
 
 test('2.5.8 every route has exact authorized inline hashes, genuine breadcrumbs and immutable cinema assets',async({request,page})=>{
@@ -213,7 +213,7 @@ test('2.5.8 every route has exact authorized inline hashes, genuine breadcrumbs 
   // Issue #36 only lowers offscreen poster priority and excludes the new hero portal CTA from ambient sound activation.
   // Original media, player, camera transforms and security pins remain protected.
   // The independent original header prefix and all camera/Worker/media pins remain enforced.
-  expect(Object.keys(reviewed).sort()).toEqual(['public/_headers','public/boot.js','src/Discovery.tsx','src/EnvironmentalFilm.tsx','src/IntroFilm.tsx','src/i18n.ts','src/style.css'])
+  expect(Object.keys(reviewed).sort()).toEqual(['public/_headers','public/boot.js','src/Discovery.tsx','src/EnvironmentalFilm.tsx','src/IntroFilm.tsx','src/i18n.ts','src/style.css','src/worker.ts'])
   expect(createHash('sha256').update((await readFile('public/_headers','utf8')).split('/wallpapers/piepe-forest-desktop-5120x2880.jpg')[0]).digest('hex')).toBe(fixture.sources['public/_headers'])
   for(const path of ['src/useForestMotion.ts','src/MotionClip.tsx','src/EnvironmentalFilm.tsx','src/IntroFilm.tsx','src/ForestScene.tsx','src/Discovery.tsx','src/usePhotoHandoff.ts','src/style.css','src/worker.ts','wrangler.jsonc','public/_headers'])expect(createHash('sha256').update(await readFile(path)).digest('hex'),path).toBe(v320[path]??reviewed[path]??fixture.sources[path])
   const guide=await(await request.get(readingPath('lv'))).text(),home=await(await request.get('/')).text(),entry=/src="(\/assets\/[^"]+\.js)"/.exec(home)![1],bundle=await readFile('dist'+entry,'utf8');expect(guide).toContain(experienceCopy.lv.xray.stories[0].text);expect(bundle).toContain(experienceCopy.lv.xray.stories[0].text);expect(bundle).not.toContain(readings.lv.sections[1].paragraphs[0]) // Shared homepage X-Ray is intentional in 2.5.8.1; long-form guide still stays static.

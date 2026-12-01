@@ -18,7 +18,7 @@ export function renderReadingDocument(locale: Locale, stylesheets: string[], fon
   const t = readings[locale], url = 'https://pie.pe' + readingPath(locale)
   const citations = (ids: typeof readingSources[number]['id'][]) => <span className="reading-citations">{ids.map(id => {
     const index = readingSources.findIndex(source => source.id === id)
-    return <SiteLink key={id} href={`#source-${id}`} aria-label={`${t.sourceHeading}: ${readingSources[index].name}`}>[{index + 1}]</SiteLink>
+    return <SiteLink key={id} href={`#source-${id}`} aria-label={`[${index + 1}] ${t.sourceHeading}: ${readingSources[index].name}`}>[{index + 1}]</SiteLink>
   })}</span>
   return '<!doctype html>\n' + renderToStaticMarkup(<html lang={locale} className="reading-document">
     <head>

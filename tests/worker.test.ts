@@ -76,3 +76,19 @@ test('all four cinematic assets retain exact suffix and bounded range delivery w
     assert.equal((await worker.fetch(new Request('https://pie.pe' + path, { headers: { Range: `bytes=${bytes.length}-` } }), assets)).status,416)
   }
 })
+
+test('phones marked by cookie receive the 720p copy under the original film URL, with Vary: Cookie', async () => {
+  const files: Record<string, Buffer> = {
+    '/media/forest-reveal.mp4': await readFile('public/media/forest-reveal.mp4'),
+    '/media/forest-reveal-720.mp4': await readFile('public/media/forest-reveal-720.mp4'),
+  }
+  const seen: string[] = []
+  const assets = { async fetch(request: Request) { const path = new URL(request.url).pathname; seen.push(path); const body = files[path]; return body ? new Response(body, { headers: { 'Content-Length': String(body.length) } }) : new Response(null, { status: 404 }) } }
+  const phone = await worker.fetch(new Request('https://pie.pe/media/forest-reveal.mp4?v=2.3', { headers: { Cookie: 'a=b; piepe-film=720', Range: 'bytes=0-15' } }), { ASSETS: assets })
+  assert.equal(phone.status, 206); assert.equal(phone.headers.get('Content-Range'), `bytes 0-15/${files['/media/forest-reveal-720.mp4'].length}`); assert.match(phone.headers.get('Vary') || '', /Cookie/)
+  const desktop = await worker.fetch(new Request('https://pie.pe/media/forest-reveal.mp4?v=2.3', { headers: { Cookie: 'piepe-film=full' } }), { ASSETS: assets })
+  assert.equal(desktop.headers.get('Content-Length'), String(files['/media/forest-reveal.mp4'].length)); await desktop.body?.cancel()
+  assert.deepEqual(seen, ['/media/forest-reveal-720.mp4', '/media/forest-reveal.mp4'])
+  const still = await worker.fetch(new Request('https://pie.pe/media/forest-poster.jpg', { headers: { Cookie: 'piepe-film=720' } }), { ASSETS: { async fetch(request: Request) { seen.push(new URL(request.url).pathname); return new Response('x', { headers: { 'Content-Length': '1' } }) } } })
+  assert.equal(still.headers.get('Vary'), null); assert.equal(seen.at(-1), '/media/forest-poster.jpg')
+})

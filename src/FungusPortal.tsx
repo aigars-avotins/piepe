@@ -78,7 +78,7 @@ export default function FungusPortal({opener:origin,locale,onLocaleChange,onClos
    if(e.key==='Home'){e.preventDefault();resetGaze()}
    else if(e.key.startsWith('Arrow')){e.preventDefault();view.current?.style.setProperty(axis,e.key==='ArrowLeft'||e.key==='ArrowUp'?'-2px':'2px')}
   }}>
-   <div className="portal-original-layer" data-portal-still-layer><img key={imageAttempt} onLoad={event=>{void event.currentTarget.decode().then(()=>{setImageReady(true);setImageError(false)}).catch(()=>setImageError(true))}} onError={()=>setImageError(true)} className="portal-original" data-portal-original src="/media/01_Start.png" width="1672" height="941" alt="" decoding="async" fetchPriority="high"/></div>
+   <div className="portal-original-layer" data-portal-still-layer><img key={imageAttempt} onLoad={event=>{void event.currentTarget.decode().then(()=>{setImageReady(true);setImageError(false)}).catch(()=>setImageError(true))}} onError={()=>setImageError(true)} className="portal-original" data-portal-original src="/media/portal-start.webp" width="1672" height="941" alt="" decoding="async" fetchPriority="high"/></div>
    {[0,1].map(slot=><div key={slot} className="portal-slot" data-portal-slot={slot} aria-hidden="true"><video muted playsInline preload="none" tabIndex={-1}/><img className="portal-frame" alt=""/></div>)}
    {state.static&&<img className="portal-static-world" src="/media/portal-living-still.webp" alt="" width="1920" height="1080"/>}
   </div>

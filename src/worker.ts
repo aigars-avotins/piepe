@@ -32,12 +32,19 @@ export default {
     const ifRange = request.headers.get('If-Range')
     const requestHeaders = new Headers(request.headers)
     requestHeaders.delete('Range'); requestHeaders.delete('If-Range')
-    const asset = await env.ASSETS.fetch(new Request(request, { headers: requestHeaders }))
+    // Phones (marked by boot.js with a cookie) receive the 720p copy of a film under the same URL,
+    // so every page, cache key and test keeps one address per film. Unknown or absent copies fall back.
+    const url = new URL(request.url), film = url.pathname.endsWith('.mp4')
+    const phone = film && /(?:^|;\s*)piepe-film=720(?:;|$)/.test(request.headers.get('Cookie') || '')
+    const copy = url.pathname.replace(/\.mp4$/, '-720.mp4')
+    if (phone && !url.pathname.endsWith('-720.mp4') && copy in mediaSizes) url.pathname = copy
+    const asset = await env.ASSETS.fetch(new Request(url, { method: request.method, headers: requestHeaders }))
     if (asset.status !== 200) return asset
     const headers = new Headers(asset.headers)
     headers.set('Accept-Ranges', 'bytes')
+    if (film) headers.append('Vary', 'Cookie')
     const lengthHeader = asset.headers.get('Content-Length')
-    const length = lengthHeader ? Number(lengthHeader) : mediaSizes[new URL(request.url).pathname]
+    const length = lengthHeader ? Number(lengthHeader) : mediaSizes[url.pathname]
     if (Number.isSafeInteger(length) && length >= 0) headers.set('Content-Length', String(length))
     const full = () => new Response(asset.body, { status: 200, headers })
     if (!range || request.method !== 'GET' || !asset.body) return full()

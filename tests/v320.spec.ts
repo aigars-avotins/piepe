@@ -67,7 +67,7 @@ for(const locale of ['lv','en']as const)for(const [width,height]of[[390,844],[84
     // Real PointerEvent routing exercises the same primary-touch handler without a drag/scroll trap.
     const touch=await view.boundingBox();await view.dispatchEvent('pointerdown',{pointerType:'touch',isPrimary:true,buttons:1,clientX:touch!.width*.25,clientY:touch!.height*.3});await expect(light).toHaveCSS('opacity','1');await view.dispatchEvent('pointerup',{pointerType:'touch',isPrimary:true,buttons:0});await expect(light).toHaveCSS('opacity','0')
     await expect.poll(()=>film.evaluate((v:HTMLVideoElement)=>v.getVideoPlaybackQuality().totalVideoFrames)).toBeGreaterThan(before.frames+8)
-    expect(await film.evaluate((v:HTMLVideoElement)=>({width:v.videoWidth,height:v.videoHeight,rate:v.playbackRate,loop:v.loop}))).toEqual({width:1920,height:1080,rate:1,loop:true})
+    {const media=await film.evaluate((v:HTMLVideoElement)=>({width:v.videoWidth,height:v.videoHeight,rate:v.playbackRate,loop:v.loop}));expect([[1920,1080],[1280,720]]).toContainEqual([media.width,media.height]);expect(media).toMatchObject({rate:1,loop:true})}
     expect(await portal.locator('video').evaluateAll(es=>es.filter(v=>!v.paused).length)).toBe(1)
     await info.attach('moving-thread',{body:await page.screenshot({scale:'css'}),contentType:'image/png'})
     await portal.getByRole('button',{name:t.pause,exact:true}).click();await expect(portal).toHaveAttribute('data-portal-paused','true');await expect(light).toHaveCount(0);await expect(portal.locator('[data-living-thread]')).toBeVisible();await portal.getByRole('button',{name:t.resume,exact:true}).click()
@@ -79,7 +79,9 @@ for(const locale of ['lv','en']as const)for(const [width,height]of[[390,844],[84
 test('3.2 no production media changes, codecs or new film payloads; player and security remain byte-identical',async()=>{
   const baseline=JSON.parse(await readFile('docs/qa/v320/preserved-assets.json','utf8'))
   for(const asset of baseline.assets)expect(createHash('sha256').update(await readFile(asset.path)).digest('hex'),asset.path).toBe(asset.sha256)
-  const videos=(await readdir('public/media')).filter(name=>name.endsWith('.mp4')).sort()
+  // 3.3.1 adds 720p phone copies beside the unchanged originals; every copy must have its original.
+  const all=(await readdir('public/media')).filter(name=>name.endsWith('.mp4')),copies=all.filter(name=>name.endsWith('-720.mp4')),videos=all.filter(name=>!copies.includes(name)).sort()
+  for(const copy of copies)expect(videos,copy).toContain(copy.replace(/-720\.mp4$/,'.mp4'))
   expect(videos).toEqual(baseline.assets.filter((a:{path:string})=>a.path.startsWith('public/media/')&&a.path.endsWith('.mp4')).map((a:{path:string})=>a.path.split('/').at(-1)).sort())
   for(const [path,hash]of Object.entries(baseline.protectedSources))expect(createHash('sha256').update(await readFile(path)).digest('hex'),path).toBe(hash)
 })
