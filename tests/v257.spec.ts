@@ -124,7 +124,9 @@ test('2.5.7 route graph, CSP hashes, honest species facts and all internal resou
 
 test('2.5.7 original factual prose, notes, core cinema and every media/download asset remain preserved', async () => {
   const baseline = JSON.parse(await readFile('docs/qa/v257/baseline-inventory.json', 'utf8'))
-  expect(readings).toEqual(JSON.parse(await readFile('docs/qa/v258/reading-copy-baseline.json','utf8')))
+  // 3.3 re-cited two guide sections and aligned the LV/EN source notes (1 December 2026 source check);
+  // the reviewed copy is pinned beside the 3.3 ledger. The 2.5.8 baseline stays unchanged as history.
+  expect(readings).toEqual(JSON.parse(await readFile('docs/qa/v330/reading-copy-baseline.json','utf8')))
   await expectPreserved({ ...baseline.preservedAssets, ...baseline.preservedNotes }, 'dist/')
   // 2.5.8 explicitly enhances these four sources; full prose and real audio-graph
   // regressions replace obsolete byte-equality, all other immutable guards remain.

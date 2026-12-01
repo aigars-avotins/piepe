@@ -21,7 +21,7 @@ export const colophonPeople: { role: Record<Locale, string>; name: string; href?
 export const siteCopy: Record<Locale, SiteCopy> = {
   lv: {
     menu: { label: 'Takas', open: 'Takas: vietnes lapas un valoda', languages: 'Valoda', items: { home: 'Dzīvais mežs', guide: 'Kas ir piepe?', notes: 'Meža piezīmes', wallpapers: 'Meža foni', about: 'Par pie.pe' } },
-    footer: { thought: 'Mežs paliek. Skatiens mainās.', forest: 'Mežā', read: 'Lasīt', about: 'Par', portal: 'Ienāc piepē', art: 'Filmas un attēli ir mākslīgā intelekta radīti mākslas darbi, nevis sugu noteikšanas pierādījumi.', edition: 'Izdevums', meaning: 'piepe — sēne, kas aug uz koka' },
+    footer: { thought: 'Mežs paliek. Skatiens mainās.', forest: 'Mežā', read: 'Lasīt', about: 'Par', portal: 'Ienāc piepē', art: 'Filmas un attēli ir mākslīgā intelekta radīti mākslas darbi, nevis sugu noteikšanas pierādījumi.', edition: 'Izdevums', meaning: 'piepe — sēne ar cietu, plauktveida augļķermeni uz koka' },
     status: { imageUnavailable: 'Izpētes attēls nav pieejams. Oriģināla saite paliek pieejama.', retry: 'Mēģināt vēlreiz', soundHint: 'Skanējums mainās līdz ar skatienu', loupeNote: 'Digitālā lupa palielina esošo attēlu; tā nerada jaunas optiskas detaļas vai izmērītu mērogu.', keepReading: 'Turpini lasīt' },
     about: {
       title: 'Par PIE.PE — iecere, tapšana un pateicības', description: 'Kā tapa PIE.PE: viena doma par vērību, desmit mākslīgā intelekta radītas filmas, dabiska ritināšana, avotos balstītas piezīmes, burti un skaņa.',

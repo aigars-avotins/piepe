@@ -51,7 +51,7 @@ export default function Story({ locale, plane, hotspot, inactive = false, intro 
         <HomeExperiences key={locale} locale={locale}/><div className="fact-observations">{t.facts.map((fact, index) => <article key={index}><span className="label">0{index + 1}</span><h3>{fact.title}</h3><p>{fact.text}</p></article>)}</div>
         <details className="fungus-vocabulary"><summary>{t.glossaryTitle}</summary><dl>{t.glossary.map(entry => <div key={entry.term}><dt>{entry.term}</dt><dd>{entry.definition}</dd></div>)}</dl><p className="vocabulary-note">{t.glossaryObservation}</p></details>
         <p className="art-note">{t.artNote}</p>
-        <div className="fact-sources"><span>{t.sources}</span><SiteLink href="https://www.woodlandtrust.org.uk/blog/bracket-fungi-identification/">Woodland Trust <Arrow /></SiteLink><SiteLink href="https://archive.bio.ed.ac.uk/jdeacon/FungalBiology/bracket.htm">University of Edinburgh <Arrow /></SiteLink></div>
+        <div className="fact-sources"><span>{t.sources}</span><SiteLink href="https://www.woodlandtrust.org.uk/blog/bracket-fungi-identification/">Woodland Trust <Arrow /></SiteLink><SiteLink href="https://www.mushroomexpert.com/polypores.html">MushroomExpert.com <Arrow /></SiteLink></div>
       </section>
       <section id="return" className="chapter return-chapter cinematic-chapter" data-scene="return" aria-labelledby="return-title">
         <div className="cinema-content">

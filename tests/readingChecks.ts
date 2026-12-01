@@ -35,7 +35,7 @@ export async function checkReading(page: Page, locale: Locale, options: { cloudf
     for (const paragraph of section.paragraphs) await expect(page.locator('.reading-main')).toContainText(paragraph)
   }
   await expect(page.locator('.reading-art-note')).toHaveText(t.artNote)
-  await expect(page.locator('.reading-sources li')).toHaveCount(3)
+  await expect(page.locator('.reading-sources li')).toHaveCount(readingSources.length)
   for (const source of readingSources) await expect(page.locator(`#source-${source.id} a`)).toHaveAttribute('href', source.url)
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', t.description)
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)

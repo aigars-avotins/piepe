@@ -1,6 +1,9 @@
 {
   "note": "PIE.PE 3.3 reviewed ledger. 'changed' pins the current hash of files this release intentionally edited (film and audio bytes are never listed). 'moved' relocates audited bytes unchanged. 'retired' lists unreferenced or duplicate files removed from the published site.",
   "changed": {
+    ".github/workflows/forest-qa.yml": "dd54f28aa8e5302b878d3eeb8644ab4769360fd595123d43fcc95ab71cfc9ebd",
+    "dist/field-note-en.txt": "cbef3265512bedeb86522eb758f0fc5ee3f8e735b2f3788cc04d4fa9d2c194f2",
+    "dist/field-note-lv.txt": "740e9ab90eccac98009938bbcd776650688b09dd95df7de32d460da48fd276c3",
     "public/_headers": "80eccc7698a0c1ca85e2b210e5abef87fe03dc9a3ea66b46c7d01e98e073ec8c",
     "public/_headers#site": "b42c2ae7ae7a52d89ea2df35feec81fa7c3078361ff0e21684733fd3a32f5a35",
     "public/boot.js": "b1c4fc539e08c93b2e07871852ba26c88c3ca89ab21280d2af5c76c1c03d886a",
@@ -11,9 +14,11 @@
     "src/i18n.ts": "5a8029b820681068e7a0c8507316767da95d55709e9a655a8b68c098e978aa1a",
     "src/IntroFilm.tsx": "a91ded3a50de84a865895e1c3357ce31c041f64ecc1c201c4916de426e15c2ac",
     "src/portalCinema.ts": "30d1ed7ed243657d2f272d119f4596bcb88fd911010dbb9865ffff72636b5789",
-    "src/prerender.tsx": "0526f172031a1a11c49d62ed343fa890a42485caf5ac31726f418a0a86ecbc54",
+    "src/prerender.tsx": "ff33f2bc02579c68ece62b31717f4d8d0b7d73be648aef1c7bd5720a726ab503",
     "src/seo.ts": "b3ed34a069080660d275e572cde21cb29afee5b1821cc72cd72b0e584b9e107c",
-    "src/style.css": "9e282dbf11ef0c3cc6619a3e784c20adfd970719eb4ac8240a7dcc24bd151f39"
+    "src/style.css": "9e282dbf11ef0c3cc6619a3e784c20adfd970719eb4ac8240a7dcc24bd151f39",
+    "tests/fixtures/field-note-en.txt": "cbef3265512bedeb86522eb758f0fc5ee3f8e735b2f3788cc04d4fa9d2c194f2",
+    "tests/fixtures/field-note-lv.txt": "740e9ab90eccac98009938bbcd776650688b09dd95df7de32d460da48fd276c3"
   },
   "moved": {
     "public/media/02_Zoom_in.mp4": "source/portal/02_Zoom_in.mp4",

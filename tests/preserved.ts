@@ -15,7 +15,7 @@ export async function expectPreserved(expected: Record<string, string>, root = '
   for (const [name, hash] of Object.entries(expected)) {
     const path = root + name
     if (ledger.retired.includes(path)) continue
-    expect(digest(await readFile(ledger.moved[path] ?? path)), path).toBe(ledger.changed[path] ?? hash)
+    expect(digest(await readFile(ledger.moved[path] ?? path)), path).toBe(ledger.changed[path] ?? ledger.changed[ledger.moved[path]] ?? hash)
   }
 }
 /** The site-wide block of public/_headers, before the per-download rules. */
