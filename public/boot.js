@@ -1,4 +1,4 @@
-/* global document, matchMedia, Element, screen */
+/* global document, matchMedia, Element */
 // Paint the same opening frame before React attaches, without hiding no-JS content.
 (() => {
   const root = document.documentElement
@@ -11,8 +11,7 @@
   const connection = navigator.connection
   // Touch-first small screens get 720p films (about a quarter of the data) from the same URLs.
   try {
-    const small = Math.min(screen.width, screen.height) <= 600 && matchMedia('(pointer: coarse)').matches
-    document.cookie = `piepe-film=${small ? '720' : 'full'}; Path=/media/; Max-Age=31536000; SameSite=Lax; Secure`
+    document.cookie = 'piepe-film=full; Path=/media/; Max-Age=31536000; SameSite=Lax; Secure'
   } catch { /* Cookies can be disabled; full-size films still play. */ }
   let entered = false
   try { entered = sessionStorage.getItem('piepe-entered') === '1' } catch { /* Storage can be unavailable. */ }
