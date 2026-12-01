@@ -88,6 +88,9 @@ Pairs are embedded in [V330-EXPERIENCE](V330-EXPERIENCE.md#before-and-after) and
 ## Owner checklist — what automation cannot verify
 
 Before merging into `main` (a push to `main` deploys to production through Workers Builds)
+- [ ] Cloudflare dashboard → pie.pe → Web Analytics: turn off automatic setup. Cloudflare inserts its beacon into every page for real browsers; the CSP blocks it, so every page logs a console error (PageSpeed Insights best practices 92 on 1 December 2026) and the dashboard collects nothing. Allowing the beacon in the CSP instead would give real-user speed data, but adds a third party.
+- [ ] GitHub → Settings → Rules → `PIEPE-main-protection`: require a pull request and the status checks **Lightweight checks**, **Chromium suite** and **Lighthouse CI**. Today the ruleset only blocks deletion and force-pushes, so anything pushed to `main` deploys untested.
+- [ ] Record where every film, study image and wallpaper came from: tool, account plan, date and the terms that applied. The repository has hashes for every file but no record of the generator's licence, and the About page offers the wallpapers for personal use.
 - [ ] Fill in `colophonPeople` in `src/siteCopy.ts` (name or studio, roles, a contact link or address). The About page shows no credits or contact until you do.
 - [ ] Read the Latvian About page and footer as a native speaker and adjust the wording to your own voice.
 - [ ] Confirm the wallpaper terms on the About page ("free to download and use on your own screens; ask first for anything else"). They are a conservative default, not something you told anyone.
@@ -96,7 +99,7 @@ Before merging into `main` (a push to `main` deploys to production through Worke
 After the merge has deployed
 - [ ] `validation: production` smoke workflow.
 - [ ] Open an unknown address: the designed 404 page appears with status 404.
-- [ ] Wrangler's uploaded-asset count has dropped (six masters and three stray files are no longer in `public/`), and `https://pie.pe/media/portal-02-faststart.mp4` still plays.
+- [ ] The Workers Builds log reads about the same number of asset files as before (the masters were never uploaded; `.assetsignore` excluded them), `https://pie.pe/field-note.txt` and `/media/portal-living-still.webp` now return 404, and `https://pie.pe/media/portal-02-faststart.mp4` still plays.
 - [ ] Paste the home page, one field note and the About page into a social-card preview tool (or a private chat) and confirm each shows its own image.
 - [ ] Search Console: resubmit `sitemap.xml` (it now carries `lastmod` and the two About pages) and run the Rich Results test on a field note and the wallpaper page.
 - [ ] Lighthouse on production for `/`, `/en/` and one field note, phone and desktop; replace the laboratory table above.
@@ -108,7 +111,14 @@ By hand, on real devices
 - [ ] Real-network playback on a slow connection: the opening film, the first portal film, and the "still loading" messages.
 - [ ] A browser without View Transitions (Firefox at the time of writing): pages navigate normally.
 
+Questions for a mycologist (from the 1 December 2026 source check; no claim was found wrong about eating or the law)
+- [ ] Note 006: *Ganoderma lingzhi* or *G. sichuanense* for the cultivated East Asian fungus, and whether Latvian *G. lucidum* should be called a species complex.
+- [ ] Note 004: whether Latvian records still mean *Fomes fomentarius* and *Fomitopsis pinicola* in the strict sense after the recent splits.
+- [ ] Note 003: whether the added caution (yew hosts, a look-alike, nausea in a minority) is enough, or "culinary reputation" should go.
+- [ ] Note 006: whether "leave it in place" is sufficient legal guidance, and whether to name the other protected bracket fungi.
+
 Decisions that are yours
 - [ ] HSTS: the Cloudflare zone already sends `max-age=2592000`. Raising it to one year, or adding `includeSubDomains`, is a zone setting.
-- [ ] Whether the wordmark may appear during the opening film. Today it waits for the film, which makes it the Largest Contentful Paint at about the film's length on a first visit.
+- [ ] Whether the wordmark may appear during the opening film. Today it waits for the film: on a throttled 4G phone the title appears at about 10 s, on slow 4G at about 40 s (the film itself never starts within 30 s). PageSpeed Insights on production scored the phone home page 75 with a largest paint of 8.3 s. All three peer Sites of the Day state what the site is before anything moves.
+- [ ] Whether to add phone-sized copies of the portal films (about 720p, kept beside the originals). On throttled 4G the first portal film moves about 10 s after "Begin" and the portal downloads about 30 MB in its first 30 seconds; on slow 4G, 72 s.
 - [ ] Categories, tags and the collaborator usernames in the form.
