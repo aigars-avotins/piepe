@@ -70,7 +70,9 @@ jobs:
     needs: checks
     runs-on: ubuntu-24.04
     container: mcr.microsoft.com/playwright:v1.64.1-noble
-    timeout-minutes: 20
+    # The full suite runs one worker for its timing tests; on a hosted runner it passed
+    # 260 of about 400 tests in the first 20 minutes, so the merge gate needs room.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
