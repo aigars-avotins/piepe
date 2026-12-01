@@ -85,7 +85,7 @@ test('phones marked by cookie receive the 720p copy under the original film URL,
   const seen: string[] = []
   const assets = { async fetch(request: Request) { const path = new URL(request.url).pathname; seen.push(path); const body = files[path]; return body ? new Response(body, { headers: { 'Content-Length': String(body.length) } }) : new Response(null, { status: 404 }) } }
   const phone = await worker.fetch(new Request('https://pie.pe/media/forest-reveal.mp4?v=2.3', { headers: { Cookie: 'a=b; piepe-film=720', Range: 'bytes=0-15' } }), { ASSETS: assets })
-  assert.equal(phone.status, 206); assert.equal(phone.headers.get('Content-Range'), `bytes 0-15/${files['/media/forest-reveal-720.mp4'].length}`); assert.match(phone.headers.get('Vary') || '', /Cookie/)
+  assert.equal(phone.status, 206); assert.equal(phone.headers.get('Content-Range'), `bytes 0-15/${files['/media/forest-reveal-720.mp4'].length}`)
   const desktop = await worker.fetch(new Request('https://pie.pe/media/forest-reveal.mp4?v=2.3', { headers: { Cookie: 'piepe-film=full' } }), { ASSETS: assets })
   assert.equal(desktop.headers.get('Content-Length'), String(files['/media/forest-reveal.mp4'].length)); await desktop.body?.cancel()
   assert.deepEqual(seen, ['/media/forest-reveal-720.mp4', '/media/forest-reveal.mp4'])

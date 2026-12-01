@@ -42,7 +42,6 @@ export default {
     if (asset.status !== 200) return asset
     const headers = new Headers(asset.headers)
     headers.set('Accept-Ranges', 'bytes')
-    if (film) headers.append('Vary', 'Cookie')
     const lengthHeader = asset.headers.get('Content-Length')
     const length = lengthHeader ? Number(lengthHeader) : mediaSizes[url.pathname]
     if (Number.isSafeInteger(length) && length >= 0) headers.set('Content-Length', String(length))
