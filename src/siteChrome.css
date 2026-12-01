@@ -32,9 +32,9 @@
 @keyframes site-menu-fall{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media(max-width:699px){
   .site-menu-portal>summary{padding:9px 13px}.site-menu-portal .site-menu-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  /* Past the hero, both fixed pills shrink to their icons so they never sit on the reading column. */
-  .world:not([data-scene=forest])>.sound-control{padding:9px 12px}.world:not([data-scene=forest])>.sound-control .sound-description{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+/* Past the hero the sound pill shrinks to its icon at every width, so it never covers a line of the chapters. */
+.world:not([data-scene=forest])>.sound-control{padding:9px 12px}.world:not([data-scene=forest])>.sound-control .sound-description{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* The films' text equivalent is one link away from the portal. */
 .portal-art a{pointer-events:auto;color:inherit;text-decoration:underline;text-underline-offset:3px}

@@ -55,7 +55,7 @@ function scientific(text: string) {
 }
 function renderContent(locale: Locale, page: ForestPage) {
   const t = collectionCopy[locale], meta = forestMetadata(locale, page)
-  const links = <nav className="knowledge-links" aria-label={t.related}>{page.kind !== 'index' && <SiteLink href={fieldNotesPath(locale)}>{t.allNotes}</SiteLink>}<SiteLink href={readingPath(locale)}>{t.guide}</SiteLink>{page.kind !== 'wallpapers' && <SiteLink href={wallpapersPath(locale)}>{t.wallpapers}</SiteLink>}</nav>
+  const links = <nav className="knowledge-links" aria-label={t.moreLinks}>{page.kind !== 'index' && <SiteLink href={fieldNotesPath(locale)}>{t.allNotes}</SiteLink>}<SiteLink href={readingPath(locale)}>{t.guide}</SiteLink>{page.kind !== 'wallpapers' && <SiteLink href={wallpapersPath(locale)}>{t.wallpapers}</SiteLink>}</nav>
   if (page.kind === 'wallpapers') return <>
     <header className="knowledge-intro"><p className="reading-label">PIE.PE</p><h1>{meta.heading}</h1><p className="reading-lead">{meta.lead}</p></header>
     <div className="knowledge-gallery">
