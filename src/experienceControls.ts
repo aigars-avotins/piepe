@@ -69,10 +69,12 @@ export function bindAtlas(section: HTMLElement) {
   cards.forEach(card => {
     const button = card.querySelector<HTMLButtonElement>('[data-atlas-open]')!, picture = card.querySelector<HTMLElement>('[data-atlas-surface]')!
     const image = picture.querySelector<HTMLImageElement>('img[data-interactive-image]')!, lens = picture.querySelector<HTMLElement>('.atlas-loupe')!, magnified = lens.querySelector<HTMLImageElement>('img')!
-    let x = .5, y = .5
-    const hide = () => { delete picture.dataset.magnifying }
+    let x = .5, y = .5, waiting: [number, number] | null = null
+    const hide = () => { waiting = null; delete picture.dataset.magnifying }
     const show = (px: number, py: number) => {
-      if (!image.naturalWidth || image.dataset.imageState !== 'ready') return
+      // A pointer that arrives before the photo has decoded is remembered and answered on raster:ready.
+      if (!image.naturalWidth || image.dataset.imageState !== 'ready') { waiting = [px, py]; return }
+      waiting = null
       const b = image.getBoundingClientRect(), radius = Math.min(70, b.width / 3)
       x = Math.max(0, Math.min(1, px)); y = Math.max(0, Math.min(1, py))
       // The lens needs 2.5x the displayed width in device pixels: the smallest serving copy that
@@ -100,6 +102,7 @@ export function bindAtlas(section: HTMLElement) {
       picture.focus({ preventScroll: true }); atPointer(event)
     }, options)
     picture.addEventListener('pointermove', atPointer, options)
+    picture.addEventListener('raster:ready', () => { if (waiting) show(...waiting) }, options)
     picture.addEventListener('pointerup', event => { if (event.pointerType === 'touch') hide() }, options)
     picture.addEventListener('pointerleave', hide, options); picture.addEventListener('pointercancel', hide, options)
     picture.addEventListener('focus', () => show(.5, .5), options); picture.addEventListener('blur', hide, options)

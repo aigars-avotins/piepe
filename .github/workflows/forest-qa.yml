@@ -83,7 +83,9 @@ jobs:
     needs: checks
     runs-on: ubuntu-24.04
     container: mcr.microsoft.com/playwright:v1.64.1-noble
-    timeout-minutes: 20
+    # The full 386-test suite runs serially (workers: 1) and needs about 25-30 minutes;
+    # on 2026-12-01 it was cancelled at test 270 by the former 20-minute cap.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -124,7 +126,8 @@ jobs:
     runs-on: macos-15-intel
     # The full native suite reached the 20-minute job cap before its final journeys.
     # Budget setup/artifact time without relaxing any individual assertion deadline.
-    timeout-minutes: 25
+    # It was cancelled again at the 25-minute cap on 2026-12-01.
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
