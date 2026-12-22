@@ -30,7 +30,7 @@ for(const locale of ['lv','en'] as const)test.describe(`3.1 native navigation ${
 
 test('3.1 two actual external reference links create isolated new tabs with no referrer',async({page,context})=>{
  await context.route('https://www.woodlandtrust.org.uk/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Reference navigation test</title><p>Controlled response: this test verifies navigation, not the external publisher availability.</p>'}))
- await context.route('https://archive.bio.ed.ac.uk/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Reference navigation test</title>'}))
+ await context.route('https://www.mushroomexpert.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Reference navigation test</title>'}))
  await page.goto('/en/');await page.locator('.fact-sources').evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));const original=page.url(),links=page.locator('.fact-sources a')
  for(let i=0;i<2;i++){
   const href=(await links.nth(i).getAttribute('href'))!;let referrer:string|undefined;const listen=(request:import('@playwright/test').Request)=>{if(request.url()===href)referrer=request.headers().referer};context.on('request',listen)
