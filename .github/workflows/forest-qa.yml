@@ -121,7 +121,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       # Accessibility, best practices, SEO, layout shift and console errors block the merge;
-      # performance only warns: the home page's largest paint is the title after the opening film.
+      # performance only warns: the simulated score counts the opening photograph against the title.
       - run: npx --yes @lhci/cli@0.15.1 autorun
       - uses: actions/upload-artifact@v7
         if: always()

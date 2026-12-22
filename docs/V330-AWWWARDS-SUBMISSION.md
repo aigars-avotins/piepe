@@ -79,7 +79,7 @@ Filled in from the final build; see [V330-QA](V330-QA.md) for method and limits.
 | Field note 003 | phone (simulated slow 4G) | 99 | 100 | 100 | 100 | 1.65 s | 0.022 |
 | Field note 003 | desktop | 100 | 100 | 100 | 100 | 0.40 s | 0.047 |
 
-Medians of three local runs on the production build. Under real DevTools throttling the home page scores 63–66 with an LCP of about 12.5 s, because the largest element is the title revealed after the opening film. Do not quote the simulated home score without that context; re-measure on production after the merge.
+The table was measured on 16 November 2026, before the title moved to the first frame, and is kept as history. With real DevTools throttling the phone home page now scores 74–82 with a largest paint of 3.6–4.2 s (it was 63–66 and about 12.5 s). Simulated runs vary with the Lighthouse version and stay pessimistic; see [V330-QA](V330-QA.md#title-over-the-film-22-december-2026). Re-measure on production and replace the table before quoting any score.
 
 ## Before and after
 
@@ -119,6 +119,6 @@ Questions for a mycologist (from the 1 December 2026 source check; no claim was 
 
 Decisions that are yours
 - [ ] HSTS: the Cloudflare zone already sends `max-age=2592000`. Raising it to one year, or adding `includeSubDomains`, is a zone setting.
-- [ ] Whether the wordmark may appear during the opening film. Today it waits for the film: on a throttled 4G phone the title appears at about 10 s, on slow 4G at about 40 s (the film itself never starts within 30 s). PageSpeed Insights on production scored the phone home page 75 with a largest paint of 8.3 s. All three peer Sites of the Day state what the site is before anything moves.
+- [x] The wordmark and its line appear with the first frame and the film plays behind them (owner decision, 22 December 2026).
 - [ ] Whether to add phone-sized copies of the portal films (about 720p, kept beside the originals). On throttled 4G the first portal film moves about 10 s after "Begin" and the portal downloads about 30 MB in its first 30 seconds; on slow 4G, 72 s.
 - [ ] Categories, tags and the collaborator usernames in the form.
