@@ -184,3 +184,31 @@ test('3.3 no page raises a CSP violation or a console error, and the fixed contr
   await expect(page.locator('.world>.sound-control')).toHaveAccessibleName(/.+/)
   expect(problems).toEqual([])
 })
+
+for (const locale of ['lv', 'en'] as const) test(`3.3 ${locale}: the name and its thought are on screen before any script or film, and stay through the opening`, async ({ page }) => {
+  // Hold the application script and the film: whatever is visible now comes from the document alone.
+  let release = () => {}
+  const held = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/assets/index-*.js', async route => { await held; await route.continue() })
+  await page.goto(localePath(locale), { waitUntil: 'commit' })
+  await expect(page.locator('html')).toHaveClass(/js/)
+  await expect(page.locator('.world')).toHaveClass(/prerendered/)
+  const painted = () => page.evaluate(() => {
+    const word = document.querySelector('.wordmark')!.getBoundingClientRect()
+    return [...document.querySelectorAll('.wordmark span,.hero-copy .title-enter')].every(element => {
+      const box = element.getBoundingClientRect(), style = getComputedStyle(element)
+      return style.visibility === 'visible' && style.opacity === '1' && box.height > 0 && (!element.closest('.wordmark') || Math.abs(box.top - word.top) < 2)
+    })
+  })
+  await expect.poll(painted).toBe(true)
+  await expect(page.locator('head link[rel=preload][as=font][href*="cormorant-garamond-latin-400-normal"]')).toHaveCount(1)
+  release()
+  await expect(page.locator('video.forest-film')).toBeAttached()
+  await expect(page.locator('.world')).not.toHaveClass(/prerendered/)
+  await expect(page.locator('.world')).toHaveClass(/is-intro/); expect(await painted()).toBe(true)
+  // The controls below still wait for the film.
+  await expect(page.locator('.discovery-entry')).toBeHidden()
+  await page.locator('.skip-intro').click()
+  await expect(page.locator('.world')).toHaveAttribute('data-intro-state', 'complete'); expect(await painted()).toBe(true)
+  await expect(page.locator('.discovery-entry')).toBeVisible()
+})

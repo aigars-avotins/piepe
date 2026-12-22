@@ -77,7 +77,7 @@ The one idea — attention as a small, movable light — now recurs instead of b
 ## Deliberately left alone
 
 - **The films and their matched frames.** The hero stills stay JPEG frames cut from the films; converting them was not worth the risk to frame continuity.
-- **Fresh-visit LCP.** The largest element is still the wordmark that appears after the opening film. Making it paint earlier would mean showing the title over the film or shortening the film; neither is a performance fix. See QA for the measured numbers.
+- **The opening film's length.** The title no longer waits for it (22 December 2026): the wordmark, its label and its thought are in the first paint, before any script, and the film plays behind them. The invitation, the portal entry and the scroll cue still arrive when the film ends, so the opening keeps one gesture.
 - **GSAP stays in the first load** (as a separate cacheable file): the scroll camera and the photograph handoff use it from the first interaction, and their timing is covered by strict tests.
 - **The field-note dialog stays in the main chunk:** it is part of the server-rendered HTML that search engines read.
 - **"Tapetes" and "foni"** are both still used for wallpapers in Latvian; the existing page copy is pinned by content tests and was not rewritten. The menu and footer use "Meža foni", matching the address.

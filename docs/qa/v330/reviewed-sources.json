@@ -1,7 +1,7 @@
 {
   "note": "PIE.PE 3.3 reviewed ledger. 'changed' pins the current hash of files this release intentionally edited (film and audio bytes are never listed). 'moved' relocates audited bytes unchanged. 'retired' lists unreferenced or duplicate files removed from the published site.",
   "changed": {
-    ".github/workflows/forest-qa.yml": "7d26247541225224ac9fc0fa960056e498c923401b41340ed14723a845dc415e",
+    ".github/workflows/forest-qa.yml": "d7fe2932618e6ed75bfb0663c5aace1e9c21255e972ba5c0ce8bcca22884c0d3",
     "dist/field-note-en.txt": "cbef3265512bedeb86522eb758f0fc5ee3f8e735b2f3788cc04d4fa9d2c194f2",
     "dist/field-note-lv.txt": "740e9ab90eccac98009938bbcd776650688b09dd95df7de32d460da48fd276c3",
     "public/_headers": "80eccc7698a0c1ca85e2b210e5abef87fe03dc9a3ea66b46c7d01e98e073ec8c",
@@ -16,7 +16,7 @@
     "src/portalCinema.ts": "30d1ed7ed243657d2f272d119f4596bcb88fd911010dbb9865ffff72636b5789",
     "src/prerender.tsx": "ff33f2bc02579c68ece62b31717f4d8d0b7d73be648aef1c7bd5720a726ab503",
     "src/seo.ts": "b3ed34a069080660d275e572cde21cb29afee5b1821cc72cd72b0e584b9e107c",
-    "src/style.css": "9e282dbf11ef0c3cc6619a3e784c20adfd970719eb4ac8240a7dcc24bd151f39",
+    "src/style.css": "52e507f9c9d4669808d2b7cef34dbb4b54d3ebef44a974b56d0b5f0fdc6ac834",
     "tests/fixtures/field-note-en.txt": "cbef3265512bedeb86522eb758f0fc5ee3f8e735b2f3788cc04d4fa9d2c194f2",
     "tests/fixtures/field-note-lv.txt": "740e9ab90eccac98009938bbcd776650688b09dd95df7de32d460da48fd276c3"
   },
