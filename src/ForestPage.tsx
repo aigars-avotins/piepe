@@ -3,7 +3,7 @@ import { releaseVersion, releaseMilestone } from './release'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { localePath, messages, readingPath } from './i18n'
 import type { Locale } from './i18n'
-import { aiMade, articleSchema, pageSchema, publisher } from './seo'
+import { aiMade, articleSchema, maker, pageSchema } from './seo'
 import { DocumentHead } from './documentHead'
 import { AttentionLight, SiteFooter, SiteMenu } from './SiteChrome'
 import { aboutPath } from './routes'
@@ -34,7 +34,7 @@ export function forestMetadata(locale: Locale, page: ForestPage) {
 export function forestSchema(locale: Locale, page: ForestPage) {
   const t = collectionCopy[locale], meta = forestMetadata(locale, page), url = origin + forestPath(locale, page)
   const base = pageSchema(routeKey(page), locale, meta.title, meta.description)
-  const licence = { license: origin + aboutPath(locale) + '#wallpapers', acquireLicensePage: url, creditText: 'PIE.PE', copyrightNotice: 'PIE.PE', creator: { '@id': publisher['@id'] }, digitalSourceType: aiMade }
+  const licence = { license: origin + aboutPath(locale) + '#wallpapers', acquireLicensePage: url, creditText: 'PIE.PE', copyrightNotice: 'PIE.PE', creator: maker, digitalSourceType: aiMade }
   if (page.kind === 'index') return { ...base, '@type': 'CollectionPage', mainEntity: { '@type': 'ItemList', itemListElement: noteNumbers.map((number, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'WebPage', '@id': origin + notePath(locale, number) + '#webpage', url: origin + notePath(locale, number), name: fieldNote(locale, number).heading } })) } }
   if (page.kind === 'wallpapers') return { ...base, image: [
     { '@type': 'ImageObject', contentUrl: origin + wallpaperFiles.desktop5k, thumbnailUrl: origin + '/wallpapers/previews/desktop.webp', width: 5120, height: 2880, encodingFormat: 'image/jpeg', caption: t.desktopCaption, ...licence },

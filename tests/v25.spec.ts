@@ -74,8 +74,8 @@ for (const locale of ['lv', 'en'] as const) {
     const types: string[] = []
     const visit = (value: unknown) => { if (value && typeof value === 'object') { for (const [key, item] of Object.entries(value)) { if (key === '@type') types.push(String(item)); else visit(item) } } }
     visit(initial)
-    // 3.3: the same WebPage/WebSite identity, now with its publisher, social image and the ten films. Still no people, ratings or FAQ.
-    expect([...new Set(types)].sort()).toEqual(['ImageObject', 'VideoObject', 'WebPage', 'WebSite'])
+    // 3.3: the same WebPage/WebSite identity, now with its publisher (an organisation), social image and the ten films. Still no people, ratings or FAQ.
+    expect([...new Set(types)].sort()).toEqual(['ImageObject', 'Organization', 'VideoObject', 'WebPage', 'WebSite'])
     const csp = await readFile('dist/_headers', 'utf8')
     // 3.3: JSON-LD is a data block and carries no script-src hash; only the boot script is hashed.
     expect([...csp.matchAll(/'sha256-/g)]).toHaveLength(1)

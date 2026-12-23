@@ -68,18 +68,20 @@ Capture from production after this branch is merged and deployed, at 1600×1200 
 
 Record at 1600×1200 if the form accepts video at that size; otherwise 1920×1080 and crop. Keep it under a minute.
 
-## Lighthouse (laboratory, local production build)
+## Lighthouse (https://pie.pe)
 
-Filled in from the final build; see [V330-QA](V330-QA.md) for method and limits.
+Measured on the live site on 23 December 2026, after the design audit's release, with Lighthouse 13.6, one run each.
 
 | Page | Form | Performance | Accessibility | Best practices | SEO | LCP | CLS |
 |---|---|---|---|---|---|---:|---:|
-| Home | phone (simulated slow 4G) | 100 | 100 | 100 | 100 | 1.35 s | 0 |
-| Home | desktop | 100 | 100 | 100 | 100 | 0.32 s | 0 |
-| Field note 003 | phone (simulated slow 4G) | 99 | 100 | 100 | 100 | 1.65 s | 0.022 |
-| Field note 003 | desktop | 100 | 100 | 100 | 100 | 0.40 s | 0.047 |
+| Home, Latvian | phone (simulated slow 4G) | 100 | 100 | 100 | 100 | 0.95 s | 0 |
+| Home, Latvian | desktop | 100 | 100 | 100 | 100 | 0.34 s | 0.006 |
+| Home, English | phone (simulated slow 4G) | 100 | 100 | 100 | 100 | 0.98 s | 0 |
+| Home, English | desktop | 100 | 100 | 100 | 100 | 0.36 s | 0.006 |
+| Field note 003 | phone (simulated slow 4G) | 100 | 100 | 100 | 100 | 1.56 s | 0 |
+| Field note 003 | desktop | 100 | 100 | 100 | 100 | 0.58 s | 0.003 |
 
-The table was measured on 16 November 2026, before the title moved to the first frame, and is kept as history. With real DevTools throttling the phone home page now scores 74–82 with a largest paint of 3.6–4.2 s (it was 63–66 and about 12.5 s). Simulated runs vary with the Lighthouse version and stay pessimistic; see [V330-QA](V330-QA.md#title-over-the-film-22-december-2026). Re-measure on production and replace the table before quoting any score.
+Simulated runs are kind to a page that arrives quickly. With real DevTools throttling the phone home page scored 74–82 with a largest paint of 3.6–4.2 s, on the local build of 22 December 2026; see [V330-QA](V330-QA.md#title-over-the-film-22-december-2026). Measure again before quoting any score.
 
 ## Before and after
 
@@ -97,13 +99,14 @@ Before merging into `main` (a push to `main` deploys to production through Worke
 - [ ] Run **Actions → Forest QA → Run workflow** with `validation: release` on this branch (full Chromium on Linux and native macOS WebKit).
 
 After the merge has deployed
-- [ ] `validation: production` smoke workflow.
-- [ ] Open an unknown address: the designed 404 page appears with status 404.
-- [ ] The Workers Builds log reads about the same number of asset files as before (the masters were never uploaded; `.assetsignore` excluded them), `https://pie.pe/field-note.txt` and `/media/portal-living-still.webp` now return 404, and `https://pie.pe/media/portal-02-faststart.mp4` still plays.
-- [ ] Open `https://pie.pe/og/home-lv.jpg` and confirm it shows words. Until the 23 December 2026 audit is deployed, every share image shows empty boxes instead of its title.
+- [x] The production smoke test (`tests/production.spec.ts`) passes on pie.pe, run from a Mac on 23 December 2026. Run it from a build of the released commit: it compares the live script's name with the one in `dist/`. The GitHub workflow `validation: production` was not used.
+- [x] Open an unknown address: the designed 404 page appears with status 404. (23 December 2026)
+- [x] `https://pie.pe/field-note.txt` and `/media/portal-living-still.webp` return 404, and `https://pie.pe/media/portal-02-faststart.mp4` is served in parts (23 December 2026). The build reads 353 files; before the audit it was 259, and 90 of the 94 new ones are stills.
+- [x] All 22 share images on pie.pe show their titles (23 December 2026). Between 22 December 21:31 and 23 December 11:19 every one of them showed empty boxes.
 - [ ] Paste the home page, one field note and the About page into a social-card preview tool (or a private chat) and confirm each shows its own image. The addresses are unchanged, so networks may show the old image until they fetch the page again; most have a tool that forces it.
-- [ ] Search Console: resubmit `sitemap.xml` (it now carries `lastmod` and the two About pages) and run the Rich Results test on a field note and the wallpaper page.
-- [ ] Lighthouse on production for `/`, `/en/` and one field note, phone and desktop; replace the laboratory table above.
+- [ ] Search Console: resubmit `sitemap.xml` (it now carries `lastmod` and the two About pages).
+- [ ] Search Console → Videos structured data (the report from the 23 December 2026 email): once the correction is live, open each of the three issues and press **Validate fix**. The check takes days. Articles and Image metadata may get a report of their own; the same release corrects them.
+- [x] Lighthouse on production for `/`, `/en/` and field note 003, phone and desktop: 100 in every category (23 December 2026, table above).
 
 By hand, on real devices
 - [ ] iPhone (Safari) and Android (Chrome): opening film, portal, the menu pill, sound toggle, loupe by touch, language switch, the footer links, safe-area insets in landscape.

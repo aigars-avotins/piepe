@@ -123,9 +123,38 @@ for (const locale of ['lv', 'en'] as const) {
     for (const section of t.about.sections) await expect(page.locator('#' + section.id)).toHaveText(section.heading)
     await expect(page.locator('#credits')).toHaveCount(colophonPeople.filter(person => person.name).length ? 1 : 0)
     const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() as string)
-    expect(data['@type']).toBe('AboutPage'); expect(data.mainEntity['@type']).toBe('Article'); expect(data.mainEntity.datePublished).toMatch(/^\d{4}-\d\d-\d\d$/)
+    expect(data['@type']).toBe('AboutPage'); expect(data.mainEntity['@type']).toBe('Article'); expect(data.mainEntity.datePublished).toBe('2026-12-22T21:31:42+02:00')
   })
 }
+
+// Google Search Console, 23 December 2026: "invalid object type for creator", "uploadDate has no time zone", "invalid uploadDate".
+// Google's own test page said the same of the articles' dates and of the wallpapers' maker.
+test('3.3 search data: films and articles carry full times, and every maker and reference says what it is', async ({ request }) => {
+  const makers: Record<string, number> = {}, first = Date.parse('2026-10-27T00:00:00+02:00'), now = Date.now()
+  for (const route of siteRoutes) for (const locale of ['lv', 'en'] as const) {
+    const path = route.paths[locale], html = await (await request.get(path)).text(), nodes: Record<string, unknown>[] = []
+    const visit = (value: unknown) => { if (value && typeof value === 'object') { if (!Array.isArray(value)) nodes.push(value as Record<string, unknown>); Object.values(value).forEach(visit) } }
+    visit(JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)![1]))
+    const described = new Set(nodes.filter(node => node['@type']).map(node => node['@id']))
+    // The publisher is described in full exactly once, on every page.
+    expect(nodes.filter(node => node['@id'] === 'https://pie.pe/#publisher' && node['@type'] === 'Organization' && node.name === 'PIE.PE' && node.logo), path).toHaveLength(1)
+    for (const node of nodes) {
+      if (node['@id'] && !node['@type']) expect(described.has(node['@id']), `${path}: ${node['@id']} is described on the page`).toBe(true)
+      for (const role of ['creator', 'author']) if (node[role]) {
+        const kind = `${node['@type']} ${role}`; makers[kind] = (makers[kind] ?? 0) + 1
+        expect(node[role], `${path} ${kind}`).toMatchObject({ '@type': 'Organization', name: 'PIE.PE', url: 'https://pie.pe/' })
+      }
+      // The page itself and an article say when they were published and last changed, a film when it was first shown.
+      const dated = node === nodes[0] || node['@type'] === 'Article' ? ['datePublished', 'dateModified'] : node['@type'] === 'VideoObject' ? ['uploadDate'] : []
+      const moments = dated.map(name => {
+        expect(node[name], `${path} ${node['@type']} ${name}`).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$/)
+        return Date.parse(String(node[name]))
+      })
+      const order = [first, ...moments, now]; expect(order, `${path} ${node['@type']}: dates in order`).toEqual([...order].sort((a, b) => a - b))
+    }
+  }
+  expect(makers).toEqual({ 'VideoObject creator': 20, 'ImageObject creator': 12, 'Article author': 16 })
+})
 
 test('3.3 every route has its own title, description and 1200×630 social image; dates and sitemap agree', async ({ request }) => {
   const titles = new Set<string>(), descriptions = new Set<string>(), images = new Set<string>()
@@ -144,7 +173,7 @@ test('3.3 every route has its own title, description and 1200×630 social image;
     const { width, height } = await sharp(await card.body()).metadata(); expect([width, height]).toEqual([1200, 630])
     const data = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)![1])
     expect(data.dateModified).toBe(route.modified); expect(data.datePublished).toBe(route.published); expect(data.isPartOf['@type']).toBe('WebSite')
-    expect(sitemap).toContain(`<loc>https://pie.pe${path}</loc><lastmod>${route.modified}</lastmod>`)
+    expect(sitemap).toContain(`<loc>https://pie.pe${path}</loc><lastmod>${route.modified.slice(0, 10)}</lastmod>`)
     if (route.key.startsWith('note-') || route.key === 'guide') { expect(data.mainEntity['@type']).toBe('Article'); expect(data.mainEntity.dateModified <= route.modified).toBe(true) }
     if (route.key.startsWith('note-')) expect(data.breadcrumb['@type']).toBe('BreadcrumbList')
     if (route.key === 'home') { expect(data.video).toHaveLength(10); for (const video of data.video) { expect(video['@type']).toBe('VideoObject'); expect((await request.head(new URL(video.contentUrl).pathname + new URL(video.contentUrl).search)).status()).toBe(200) } }

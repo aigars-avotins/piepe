@@ -9,7 +9,9 @@ import { films } from './films'
 // IPTC's term for media made by a trained model; schema.org carries it as digitalSourceType.
 export const aiMade = 'https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'
 export const publisher = { '@type': 'Organization', '@id': `${siteOrigin}/#publisher`, name: 'PIE.PE', url: `${siteOrigin}/`, logo: { '@type': 'ImageObject', url: `${siteOrigin}/icon-512.png`, width: 512, height: 512 } }
-const website = { '@type': 'WebSite', '@id': `${siteOrigin}/#website`, name: 'PIE.PE', alternateName: 'pie.pe', url: `${siteOrigin}/`, description: messages.lv.description, inLanguage: ['lv', 'en'], publisher: { '@id': publisher['@id'] } }
+/** Who made a film, a picture or a text, spelled out as Google asks. The publisher itself is described once per page, with the website. */
+export const maker = { '@type': publisher['@type'], name: publisher.name, url: publisher.url }
+const website = { '@type': 'WebSite', '@id': `${siteOrigin}/#website`, name: 'PIE.PE', alternateName: 'pie.pe', url: `${siteOrigin}/`, description: messages.lv.description, inLanguage: ['lv', 'en'], publisher }
 
 /** Every page is one WebPage node, part of the same WebSite, with its own social image and dates. */
 export function pageSchema(key: RouteKey, locale: Locale, name: string, description: string) {
@@ -21,14 +23,14 @@ export function pageSchema(key: RouteKey, locale: Locale, name: string, descript
 export function articleSchema(key: RouteKey, locale: Locale, headline: string, description: string) {
   const route = siteRoute(key), url = siteOrigin + route.paths[locale]
   return { '@type': 'Article', '@id': `${url}#article`, headline, description, inLanguage: locale, datePublished: route.published, dateModified: contentModified(key),
-    image: siteOrigin + socialImage(key, locale), author: { '@id': publisher['@id'] }, publisher, mainEntityOfPage: { '@id': `${url}#webpage` } }
+    image: siteOrigin + socialImage(key, locale), author: maker, publisher: { '@id': publisher['@id'] }, mainEntityOfPage: { '@id': `${url}#webpage` } }
 }
 export function structuredData(locale: Locale) {
   const t = messages[locale], about = siteCopy[locale].about.films
   return { ...pageSchema('home', locale, t.title, t.description),
     video: films.map((film, index) => ({ '@type': 'VideoObject', name: `PIE.PE — ${about.items[index].name}`, description: about.items[index].text, inLanguage: locale,
       contentUrl: siteOrigin + film.file, thumbnailUrl: siteOrigin + film.still, uploadDate: film.uploaded, duration: `PT${film.seconds}S`, digitalSourceType: aiMade,
-      creator: { '@id': publisher['@id'] }, subjectOf: { '@type': 'WebPage', '@id': siteOrigin + aboutPath(locale) + '#webpage' } })) }
+      creator: maker, subjectOf: { '@type': 'WebPage', '@id': siteOrigin + aboutPath(locale) + '#webpage' } })) }
 }
 export function updateMetadata(locale: Locale) {
   const t = messages[locale], url = `https://pie.pe${localePath(locale)}`, image = siteOrigin + socialImage('home', locale)
