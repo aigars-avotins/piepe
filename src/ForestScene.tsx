@@ -19,6 +19,7 @@ export const ForestScene = forwardRef<HTMLDivElement, { plane: CSSProperties; ch
         {children}
         {!still?.startsWith('data:') && <EdgeLight transformed={!!still?.endsWith('forest-awakening-final.jpg')} />}
       </div>
+      <div className="field-fade" />
     </div>
     <div className="foreground-carrier"><div className="foreground-camera"><div className="media-plane" style={plane}><img src={layers ? mediaUrl('/media/forest-final.jpg') : undefined} alt="" width="1920" height="1080" decoding="async" fetchPriority="low" /></div></div></div>
 

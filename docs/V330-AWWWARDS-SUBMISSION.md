@@ -50,7 +50,7 @@ Capture from production after this branch is merged and deployed, at 1600×1200 
 | 6 | Guide: surface atlas with the loupe over the pores | EN | |
 | 7 | Field note 005: deadwood timeline mid-blend | LV | |
 | 8 | Footer with the menu open | EN | Navigation and the closing thought. |
-| 9 | About page opening | EN | |
+| 9 | About page opening, or the field-notes index with its six places | EN | |
 | 10 | Phone, 390 wide: hero, portal, one reading page | LV / EN | Compose three phone frames side by side on a 1600×1200 canvas unless the form asks for a separate phone size. |
 | 11 | The 404 page | both | Optional. |
 
@@ -88,8 +88,8 @@ Pairs are embedded in [V330-EXPERIENCE](V330-EXPERIENCE.md#before-and-after) and
 ## Owner checklist — what automation cannot verify
 
 Before merging into `main` (a push to `main` deploys to production through Workers Builds)
-- [ ] Cloudflare dashboard → pie.pe → Web Analytics: turn off automatic setup. Cloudflare inserts its beacon into every page for real browsers; the CSP blocks it, so every page logs a console error (PageSpeed Insights best practices 92 on 1 December 2026) and the dashboard collects nothing. Allowing the beacon in the CSP instead would give real-user speed data, but adds a third party.
-- [ ] GitHub → Settings → Rules → `PIEPE-main-protection`: require a pull request and the status checks **Lightweight checks**, **Chromium suite** and **Lighthouse CI**. Today the ruleset only blocks deletion and force-pushes, so anything pushed to `main` deploys untested.
+- [x] Cloudflare Web Analytics beacon: no longer in the page's HTML on 23 December 2026, and PageSpeed Insights gives best practices 100 (92 on 1 December, when the CSP blocked it).
+- [x] GitHub → Settings → Rules → `PIEPE-main-protection` requires **Lightweight checks**, **Chromium suite** and **Lighthouse CI** (checked 23 December 2026).
 - [ ] Record where every film, study image and wallpaper came from: tool, account plan, date and the terms that applied. The repository has hashes for every file but no record of the generator's licence, and the About page offers the wallpapers for personal use.
 - [ ] Fill in `colophonPeople` in `src/siteCopy.ts` (name or studio, roles, a contact link or address). The About page shows no credits or contact until you do.
 - [ ] Read the Latvian About page and footer as a native speaker and adjust the wording to your own voice.
@@ -100,7 +100,8 @@ After the merge has deployed
 - [ ] `validation: production` smoke workflow.
 - [ ] Open an unknown address: the designed 404 page appears with status 404.
 - [ ] The Workers Builds log reads about the same number of asset files as before (the masters were never uploaded; `.assetsignore` excluded them), `https://pie.pe/field-note.txt` and `/media/portal-living-still.webp` now return 404, and `https://pie.pe/media/portal-02-faststart.mp4` still plays.
-- [ ] Paste the home page, one field note and the About page into a social-card preview tool (or a private chat) and confirm each shows its own image.
+- [ ] Open `https://pie.pe/og/home-lv.jpg` and confirm it shows words. Until the 23 December 2026 audit is deployed, every share image shows empty boxes instead of its title.
+- [ ] Paste the home page, one field note and the About page into a social-card preview tool (or a private chat) and confirm each shows its own image. The addresses are unchanged, so networks may show the old image until they fetch the page again; most have a tool that forces it.
 - [ ] Search Console: resubmit `sitemap.xml` (it now carries `lastmod` and the two About pages) and run the Rich Results test on a field note and the wallpaper page.
 - [ ] Lighthouse on production for `/`, `/en/` and one field note, phone and desktop; replace the laboratory table above.
 

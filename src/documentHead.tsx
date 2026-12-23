@@ -8,7 +8,7 @@ export function DocumentHead({ route, locale, title, description, type = 'websit
 }) {
   const paths = route && siteRoute(route).paths, url = paths && siteOrigin + paths[locale], image = route && siteOrigin + socialImage(route, locale)
   return <head>
-    <meta charSet="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /><meta name="theme-color" content="#0B1712" />
+    <meta charSet="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /><meta name="theme-color" content="#172017" />
     {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>{description && <meta name="description" content={description} />}
     {paths && <><link rel="canonical" href={url} />

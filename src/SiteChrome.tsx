@@ -29,12 +29,13 @@ export function SiteMenu({ locale, current, alternate, onLocale, className = '' 
   </details>
 }
 
-/** The same closing page everywhere: a thought, three short lists, the honest note about the imagery. */
+/** The same closing page everywhere: a thought, three short lists, the honest note about the imagery.
+    On the home page chapter 03 has just said that thought as its headline, so the footer answers it instead. */
 export function SiteFooter({ locale, current, onHome, children }: { locale: Locale; current: SiteSection; onHome?: () => void; children?: ReactNode }) {
   const t = siteCopy[locale], home = localePath(locale)
   const link = (key: SiteSection, href: string, label: string) => <li><SiteLink href={href} aria-current={current === key ? 'page' : undefined}>{label}</SiteLink></li>
   return <footer className="site-footer" data-site-footer>
-    <div className="site-footer-lead"><p className="site-footer-thought">{t.footer.thought}</p><p className="site-footer-meaning"><span lang="lv">{t.footer.meaning.split(' — ')[0]}</span> — {t.footer.meaning.split(' — ')[1]}</p></div>
+    <div className="site-footer-lead"><p className="site-footer-thought">{current === 'home' ? t.about.returnThought : t.footer.thought}</p><p className="site-footer-meaning"><span lang="lv">{t.footer.meaning.split(' — ')[0]}</span> — {t.footer.meaning.split(' — ')[1]}</p></div>
     <nav className="site-footer-nav" aria-label={t.menu.label + ' — ' + messages[locale].forest}>
       <div><h2>{t.footer.forest}</h2><ul>{link('home', home, t.menu.items.home)}<li><SiteLink href={(current === 'home' ? '' : home) + '#encounter'}>{t.footer.portal}</SiteLink></li>{link('wallpapers', wallpapersPath(locale), t.menu.items.wallpapers)}</ul></div>
       <div><h2>{t.footer.read}</h2><ul>{link('guide', readingPath(locale), t.menu.items.guide)}{link('notes', fieldNotesPath(locale), t.menu.items.notes)}</ul></div>

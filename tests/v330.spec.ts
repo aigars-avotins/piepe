@@ -97,7 +97,8 @@ for (const locale of ['lv', 'en'] as const) {
     for (const route of siteRoutes) {
       const html = await (await request.get(route.paths[locale])).text()
       expect(html.match(/<footer class="site-footer"/g), route.key).toHaveLength(1); expect(html.match(/data-site-menu/g), route.key).toHaveLength(1)
-      expect(html).toContain(t.footer.thought); expect(html).toContain(t.footer.art); expect(html.match(/<h1[\s>]/g), route.key).toHaveLength(1)
+      // The home page already says the footer's usual line in chapter 03, so its footer closes with another.
+      expect(html).toContain(`<p class="site-footer-thought">${route.key === 'home' ? t.about.returnThought : t.footer.thought}</p>`); expect(html).toContain(t.footer.art); expect(html.match(/<h1[\s>]/g), route.key).toHaveLength(1)
     }
   })
   test(`3.3 ${locale}: the home menu, footer and portal menu share the same destinations`, async ({ page }) => {
@@ -106,7 +107,7 @@ for (const locale of ['lv', 'en'] as const) {
     const menu = page.locator('.world>details[data-site-menu]'); await menu.locator('summary').click(); await expect(menu.locator('nav a')).toHaveCount(5)
     await expect(menu.locator('nav a[aria-current=page]')).toHaveText(new RegExp(t.menu.items.home)); await page.keyboard.press('Escape'); await expect(menu).not.toHaveAttribute('open', '')
     const footer = page.locator('footer.site-footer'); await footer.scrollIntoViewIfNeeded()
-    await expect(footer.locator('.site-footer-thought')).toHaveText(t.footer.thought); await expect(footer.locator('.motion-toggle')).toBeVisible()
+    await expect(footer.locator('.site-footer-thought')).toHaveText(t.about.returnThought); await expect(footer.locator('.motion-toggle')).toBeVisible()
     await expect(footer.locator(`a[href="${aboutPath(locale)}"]`)).toBeVisible(); await expect(footer.locator(`a[href="${fieldNotesPath(locale)}"]`)).toBeVisible()
     await page.locator('#encounter').evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' })); await page.locator('[data-portal-entry]').click()
     const portal = page.locator('.fungus-portal'); await expect(portal).toHaveAttribute('data-portal-still-presented', 'true')

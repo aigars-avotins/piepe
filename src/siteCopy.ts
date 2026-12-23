@@ -4,7 +4,7 @@ import type { Locale } from './i18n'
 type SiteCopy = {
   menu: { label: string; open: string; languages: string; items: { home: string; guide: string; notes: string; wallpapers: string; about: string } }
   footer: { thought: string; forest: string; read: string; about: string; portal: string; art: string; edition: string; meaning: string }
-  status: { imageUnavailable: string; retry: string; soundHint: string; loupeNote: string; keepReading: string }
+  status: { imageUnavailable: string; retry: string; loupeNote: string; keepReading: string }
   about: {
     title: string; description: string; label: string; heading: string; lead: string; imageAlt: string
     sections: { id: string; heading: string; paragraphs: string[] }[]
@@ -22,7 +22,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
   lv: {
     menu: { label: 'Takas', open: 'Takas: vietnes lapas un valoda', languages: 'Valoda', items: { home: 'Dzīvais mežs', guide: 'Kas ir piepe?', notes: 'Meža piezīmes', wallpapers: 'Meža foni', about: 'Par pie.pe' } },
     footer: { thought: 'Mežs paliek. Skatiens mainās.', forest: 'Mežā', read: 'Lasīt', about: 'Par', portal: 'Ienāc piepē', art: 'Filmas un attēli ir mākslīgā intelekta radīti mākslas darbi, nevis sugu noteikšanas pierādījumi.', edition: 'Izdevums', meaning: 'piepe — sēne ar cietu, plauktveida augļķermeni uz koka' },
-    status: { imageUnavailable: 'Izpētes attēls nav pieejams. Oriģināla saite paliek pieejama.', retry: 'Mēģināt vēlreiz', soundHint: 'Skanējums mainās līdz ar skatienu', loupeNote: 'Digitālā lupa palielina esošo attēlu; tā nerada jaunas optiskas detaļas vai izmērītu mērogu.', keepReading: 'Turpini lasīt' },
+    status: { imageUnavailable: 'Izpētes attēls nav pieejams. Oriģināla saite paliek pieejama.', retry: 'Mēģināt vēlreiz', loupeNote: 'Digitālā lupa palielina esošo attēlu; tā nerada jaunas optiskas detaļas vai izmērītu mērogu.', keepReading: 'Turpini lasīt' },
     about: {
       title: 'Par PIE.PE — iecere, tapšana un pateicības', description: 'Kā tapa PIE.PE: viena doma par vērību, desmit mākslīgā intelekta radītas filmas, dabiska ritināšana, avotos balstītas piezīmes, burti un skaņa.',
       label: 'Par pie.pe / Kolofons', heading: 'Maza gaisma lielā mežā.', imageAlt: 'PIE.PE: maza silta gaisma tumšā mežā',
@@ -45,8 +45,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           'Meža fonus var bez maksas lejupielādēt un lietot savos ekrānos. Ja vēlies tos izmantot citādi — publikācijā, produktā vai tālākai izplatīšanai —, vispirms pajautā.',
         ] },
         { id: 'pieejamiba', heading: 'Pieejamība', paragraphs: [
-          'Katru ceļu var noiet ar tastatūru, pieskārienu vai ekrāna lasītāju. Kustību var apturēt, valodu — nomainīt jebkurā brīdī, un skaņa sākas tikai tad, kad to ieslēdz.',
-          'Vietne neizmanto izsekotājus, reklāmas vai trešo pušu skriptus. Tā atceras tikai to, vai ievads šajā pārlūka sesijā jau ir redzēts.',
+          'Katru ceļu var noiet ar tastatūru, pieskārienu vai ekrāna lasītāju. Kustību var apturēt, valodu — nomainīt jebkurā brīdī. Klusas meža skaņas sākas ar pirmo pieskārienu, un tās var izslēgt ar vienu pogu.',
+          'Vietne neizmanto izsekotājus, reklāmas vai trešo pušu skriptus. Līdz cilnes aizvēršanai tā atceras, ka ievads jau redzēts, atrasto meža piezīmi un vietu lapā; skaņas izvēle saglabājas arī nākamajai reizei. Nekas no tā nepamet tavu ierīci.',
         ] },
       ],
       films: { id: 'filmas-vardos', heading: 'Filmas vārdos', intro: 'Filmās nav runas. Tiem, kas tās neredz vai izvēlas neskatīties, — tas, kas tajās notiek.', items: [
@@ -74,7 +74,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
   en: {
     menu: { label: 'Trails', open: 'Trails: site pages and language', languages: 'Language', items: { home: 'The living forest', guide: 'What is a bracket fungus?', notes: 'Field notes', wallpapers: 'Forest wallpapers', about: 'About pie.pe' } },
     footer: { thought: 'The forest stays. Your gaze changes.', forest: 'In the forest', read: 'Read', about: 'About', portal: 'Enter the fungus', art: 'The films and images are AI-made artwork, not evidence for identifying a species.', edition: 'Edition', meaning: 'piepe — Latvian for bracket fungus' },
-    status: { imageUnavailable: 'The study image is unavailable. Its original link remains available.', retry: 'Try again', soundHint: 'The sound shifts as you explore', loupeNote: 'The digital loupe enlarges the existing image; it does not add optical detail or a measured scale.', keepReading: 'Keep reading' },
+    status: { imageUnavailable: 'The study image is unavailable. Its original link remains available.', retry: 'Try again', loupeNote: 'The digital loupe enlarges the existing image; it does not add optical detail or a measured scale.', keepReading: 'Keep reading' },
     about: {
       title: 'About PIE.PE — concept, process and credits', description: 'How PIE.PE was made: one idea about attention, ten AI-made films, native scrolling, sourced field notes, typefaces, sound and credits.',
       label: 'About / Colophon', heading: 'A small light in a large forest.', imageAlt: 'PIE.PE: a small warm light in a dark forest',
@@ -97,8 +97,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           'The forest wallpapers are free to download and use on your own screens. For any other use — in a publication, a product or for redistribution — please ask first.',
         ] },
         { id: 'access', heading: 'Access', paragraphs: [
-          'Every journey can be made by keyboard, by touch or with a screen reader. Motion can be paused, the language changed at any point, and sound starts only when you ask for it.',
-          'The site uses no trackers, advertising or third-party scripts. It remembers only whether you have already seen the introduction in this browser session.',
+          'Every journey can be made by keyboard, by touch or with a screen reader. Motion can be paused and the language changed at any point. Quiet forest sound begins with your first interaction, and one button turns it off.',
+          'The site uses no trackers, advertising or third-party scripts. Until you close the tab it remembers that you have seen the introduction, the field note you found and your place on the page; your sound setting is kept for next time. None of this leaves your device.',
         ] },
       ],
       films: { id: 'films-in-words', heading: 'The films in words', intro: 'The films contain no speech. For anyone who cannot see them, or chooses not to watch, this is what happens in them.', items: [

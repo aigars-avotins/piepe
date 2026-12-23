@@ -5,16 +5,17 @@ import RasterImage, { RasterStatus } from './RasterImage'
 import { atlasSizes } from './imageSizes'
 import { experienceCopy, experienceSources } from './experienceCopy'
 
-export function renderXray(locale: Locale, options: { compact?: boolean; prefix?: string; anchor?: string } = {}) {
+/** The home page gives its copy another heading: "What we see is a beginning" already belongs to chapter 02 there. */
+export function renderXray(locale: Locale, options: { compact?: boolean; prefix?: string; anchor?: string; heading?: string } = {}) {
   const t = experienceCopy[locale], x = t.xray, p = options.prefix || 'xray', compact = options.compact
   const Heading = compact ? 'h3' : 'h2', StoryHeading = compact ? 'h4' : 'h3'
   return <section id={options.anchor || 'beneath-bark'} tabIndex={-1} className={`forest-experience xray-experience${compact ? ' xray-home' : ''}`} data-xray aria-labelledby={`${p}-label ${p}-title`}>
-    <header className="experience-heading"><p className="reading-label" id={p + '-label'}>01 / {x.label}</p><Heading id={p + '-title'}>{x.heading}</Heading><p>{x.lead}</p></header>
+    <header className="experience-heading"><p className="reading-label" id={p + '-label'}>01 / {x.label}</p><Heading id={p + '-title'}>{options.heading ?? x.heading}</Heading><p>{x.lead}</p></header>
     <figure className="xray-figure">
       <div className="xray-view" aria-describedby={p + '-description'}>
         <div className="xray-images raster-grade" role="img" aria-label={x.description}><RasterImage className="xray-surface" name="xray-bark-surface" /><div className="xray-cutaway"><RasterImage name="xray-wood-mycelium" /></div></div>
         <div className="xray-plane-labels" aria-hidden="true"><span>{x.below}</span><span>{x.surface}</span></div>
-        <span className="xray-boundary" aria-hidden="true" /><span className="xray-grip" aria-hidden="true">◄ {locale === 'lv' ? 'PAVELC SLĀNI' : 'DRAG LAYER'} ►</span>
+        <span className="xray-boundary" aria-hidden="true" /><span className="xray-grip" aria-hidden="true"><span>{locale === 'lv' ? 'Pavelc slāni' : 'Drag the layer'}</span></span>
         <div className="xray-points" data-xray-points aria-label={locale === 'lv' ? 'Izvēlies skaidrojumu' : 'Choose an explanation'}>{x.stories.map((story, i) => <SiteLink className={`xray-point xray-point-${i + 1}`} key={story.id} id={`${p}-point-${story.id}`} href={`#${p}-${story.id}`} aria-label={`0${i + 1} · ${story.title}`} aria-controls={`${p}-${story.id}`} data-xray-point={story.id}>0{i + 1}</SiteLink>)}</div>
         <RasterStatus locale={locale} />
       </div>

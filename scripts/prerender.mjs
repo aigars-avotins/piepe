@@ -45,7 +45,7 @@ try {
     await mkdir(dir, { recursive: true }); await writeFile(`${dir}/index.html`, html)
     // Static educational text stays usable without JS. Only the small progressive
     // controls module is loaded; never boot.js, #root or the cinema application.
-    const readingFonts = assets.filter(name => /^(?:manrope|cormorant-garamond)-latin-400-normal-.*\.woff2$/.test(name) || (locale === 'lv' && /^(?:manrope|cormorant-garamond)-latin-ext-400-normal-.*\.woff2$/.test(name)))
+    const readingFonts = assets.filter(name => /^(?:manrope|cormorant-garamond)-latin-400-normal-.*\.woff2$/.test(name) || (locale === 'lv' && /^(?:(?:manrope|cormorant-garamond)-latin-ext|cormorant-caron)-400-normal-.*\.woff2$/.test(name)))
     const readingHtml = renderReadingDocument(locale, [...appStyles, readingStyle,experienceStyle], readingFonts.map(name => `/assets/${name}`),readingClient)
     const readingDir = `dist${readingPath(locale)}`
     await mkdir(readingDir, { recursive: true }); await writeFile(`${readingDir}index.html`, readingHtml)
@@ -61,7 +61,7 @@ try {
   const notFoundCss = await readFile('src/notFound.css', 'utf8')
   const notFoundStyle = `/assets/not-found-${createHash('sha256').update(notFoundCss).digest('hex').slice(0, 16)}.css`
   await writeFile(`dist${notFoundStyle}`, notFoundCss)
-  const notFoundFonts = assets.filter(name => /^(?:manrope|cormorant-garamond)-latin(?:-ext)?-400-normal-.*\.woff2$/.test(name))
+  const notFoundFonts = assets.filter(name => /^(?:(?:manrope|cormorant-garamond)-latin(?:-ext)?|cormorant-caron)-400-normal-.*\.woff2$/.test(name))
   await writeFile('dist/404.html', renderNotFoundDocument([...appStyles, readingStyle, notFoundStyle], notFoundFonts.map(name => `/assets/${name}`), readingClient))
   // The sitemap and every page's social image come from the same route table as the pages themselves.
   await writeFile('dist/sitemap.xml', renderSitemap())

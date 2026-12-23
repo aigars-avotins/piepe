@@ -4,6 +4,7 @@ import {wallpaperDesigns,wallpaperAsset} from '../src/wallpapers'
 import {wallpapersPath,notePath} from '../src/forestPaths'
 import {readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
+import sharp from 'sharp'
 import {releaseVersion} from '../src/release'
 import {nativeDiagnostics} from './nativeDiagnostics'
 nativeDiagnostics()
@@ -54,7 +55,10 @@ for(const locale of ['lv','en']as const)test(`3.1.1 ${locale}: closed dialog is 
 for(const locale of ['lv','en']as const)test(`3.1.1 ${locale}: new wallpaper galleries have accurate originals, live previews and native download delivery`,async({page,context,request})=>{
  test.setTimeout(45000);await page.goto(wallpapersPath(locale));const schema=JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);expect(schema.image).toHaveLength(6)
  for(const design of wallpaperDesigns){const section=page.locator('#'+design.id);await expect(section.getByRole('heading',{level:2})).toHaveText(design.title[locale]);for(const device of ['desktop','mobile']as const){
-  const asset=wallpaperAsset(design.id,device),preview=section.locator(`img[src="${asset.preview}"]`);await preview.scrollIntoViewIfNeeded();await expect.poll(()=>preview.evaluate((e:HTMLImageElement)=>e.naturalWidth)).toBe(asset.previewWidth);await expect(preview).toHaveAttribute('alt',device==='desktop'?design.desktopAlt[locale]:design.mobileAlt[locale]);const meta=schema.image.find((x:{contentUrl:string})=>x.contentUrl==='https://pie.pe'+asset.url);expect(meta).toMatchObject({width:asset.width,height:asset.height,encodingFormat:'image/jpeg',isBasedOn:{width:asset.originalWidth,height:asset.originalHeight,contentUrl:'https://pie.pe'+asset.original}})
+  const asset=wallpaperAsset(design.id,device),preview=section.locator(`img[src="${asset.preview}"]`);await preview.scrollIntoViewIfNeeded();await expect.poll(()=>preview.evaluate((e:HTMLImageElement)=>e.complete&&e.naturalWidth)).toBeGreaterThan(0)
+  // The browser may choose a sharper copy than `src`: `src` keeps its recorded size, every copy its proportions.
+  expect(await sharp(await(await request.get(asset.preview)).body()).metadata()).toMatchObject({width:asset.previewWidth,height:asset.previewHeight});expect(await preview.evaluate((e:HTMLImageElement)=>e.naturalWidth/e.naturalHeight)).toBeCloseTo(asset.previewWidth/asset.previewHeight,1)
+  await expect(preview).toHaveAttribute('alt',device==='desktop'?design.desktopAlt[locale]:design.mobileAlt[locale]);const meta=schema.image.find((x:{contentUrl:string})=>x.contentUrl==='https://pie.pe'+asset.url);expect(meta).toMatchObject({width:asset.width,height:asset.height,encodingFormat:'image/jpeg',isBasedOn:{width:asset.originalWidth,height:asset.originalHeight,contentUrl:'https://pie.pe'+asset.original}})
   const head=await request.head(asset.url);expect(head.status()).toBe(200);expect(head.headers()['content-type']).toContain('image/jpeg');expect(head.headers()['content-disposition']).toContain("filename*=UTF-8''"+asset.url.split('/').at(-1));expect(head.headers()['x-content-type-options']).toBe('nosniff');expect((await request.head(asset.preview)).headers()['content-disposition']).toBeUndefined()
   const url=page.url(),event=page.waitForEvent('download');await section.locator(`a[href="${asset.url}"]`).click();const download=await event;expect(download.suggestedFilename()).toBe(asset.url.split('/').at(-1));const disk=await download.path();expect(disk).toBeTruthy();expect(createHash('sha256').update(await readFile(disk!)).digest('hex')).toBe(createHash('sha256').update(await readFile('public'+asset.url)).digest('hex'));expect(page.url()).toBe(url);expect(context.pages()).toHaveLength(1)
  }}

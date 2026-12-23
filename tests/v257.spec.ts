@@ -1,6 +1,7 @@
 import { releaseVersion } from '../src/release'
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
+import sharp from 'sharp'
 import { expectPreserved } from './preserved'
 import { forestMetadata } from '../src/ForestPage'
 import { fieldNote, collectionCopy } from '../src/forestKnowledge'
@@ -68,8 +69,12 @@ for (const locale of ['lv', 'en'] as const) for (const document of forestPages) 
         for (const img of await page.locator('.knowledge-gallery img').all()) {
           await img.scrollIntoViewIfNeeded(); await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true)
           const size = await img.evaluate((e: HTMLImageElement) => ({ width: e.naturalWidth, height: e.naturalHeight, declaredWidth: e.width, declaredHeight: e.height, alt: e.alt }))
-          expect(size.width).toBe(Number(await img.getAttribute('width'))); expect(size.height).toBe(Number(await img.getAttribute('height')))
-          const source=await img.getAttribute('src'),design=wallpaperDesigns.find(d=>source?.includes(d.id))
+          // Every preview file has the proportions the page reserves for it; the browser may choose a sharper copy than `src`.
+          const source=await img.getAttribute('src'),declared=[Number(await img.getAttribute('width')),Number(await img.getAttribute('height'))]
+          const files=[source!,...((await img.getAttribute('srcset'))??'').split(',').map(entry=>entry.trim().split(' ')[0]).filter(Boolean)]
+          for(const [index,file] of files.entries()){const real=await sharp(await(await page.request.get(file)).body()).metadata();if(index===0)expect([real.width,real.height],file).toEqual(declared);expect(real.width!/real.height!,file).toBeCloseTo(declared[0]/declared[1],1)}
+          expect(size.width/size.height).toBeCloseTo(declared[0]/declared[1],1)
+          const design=wallpaperDesigns.find(d=>source?.includes(d.id))
           expect(size.alt).toBe(design?(source!.includes('mobile')?design.mobileAlt[locale]:design.desktopAlt[locale]):source!.includes('mobile')?collectionCopy[locale].phoneAlt:collectionCopy[locale].desktopAlt)
         }
         await expect(page.locator('.knowledge-downloads a[download]')).toHaveCount(7)
