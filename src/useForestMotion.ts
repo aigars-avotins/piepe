@@ -3,6 +3,9 @@ import type { RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
+// Nothing is pinned here, so the page can be measured where it stands. By itself the library jumps to the top and back, which
+// stops a link's smooth scroll, or a flick on a phone, half-way whenever the letters, an image or the page's own code arrive.
+if (typeof document !== 'undefined') ScrollTrigger.scrollerProxy(document.documentElement, { scrollTop: () => window.scrollY, scrollLeft: () => window.scrollX })
 
 /** Native sticky plateaus own the viewing time; ScrollTrigger directs only the entrances/exits. */
 export function useForestMotion(root: RefObject<HTMLDivElement | null>, enabled: boolean, simple: boolean, onCinema?: (name: 'understory' | 'breathing', active: boolean) => void, onPrepare?: (name: 'understory' | 'breathing') => void, layoutKey?: string) {
@@ -29,12 +32,14 @@ export function useForestMotion(root: RefObject<HTMLDivElement | null>, enabled:
           const top = (id: string) => document.getElementById(id)!.getBoundingClientRect().top + window.scrollY
           const arrival = top('understory') - h, encounter = top('encounter') - h, ending = top('return') - h
           const near = { scale: mobile ? 1.55 : 1.95, xPercent: mobile ? 20 : 25, yPercent: 12 }
-          const field = { scale: mobile ? .94 : 1.12, xPercent: mobile ? -6 : 7, yPercent: mobile ? -17 : 0 }
+          // 6.5% is the furthest this scale can travel without uncovering the photograph's left edge on a wide screen.
+          const field = { scale: mobile ? .94 : 1.12, xPercent: mobile ? -6 : 6.5, yPercent: mobile ? -17 : 0 }
           // A refresh may rebuild while the ending is visible. Future fromTo
           // tweens with immediateRender:false do not restore their start values
           // before their start time. Own the complete hero pose at time zero so
           // reversing/refreshing cannot inherit a visible ending or foreground.
           camera.set('.base-camera', { scale: 1, xPercent: 0, yPercent: 0, opacity: 1 }, 0)
+            .set('.field-fade', { opacity: 0 }, 0)
             .set('.foreground-camera', { opacity: 0, xPercent: 0, scale: 1 }, 0)
             .set('.wide-environment', { opacity: 0, scale: 1.18 }, 0)
             .set('.cool-veil, .dark-veil', { opacity: 0 }, 0)
@@ -48,6 +53,8 @@ export function useForestMotion(root: RefObject<HTMLDivElement | null>, enabled:
             .fromTo('.dark-veil', { opacity: 0 }, { opacity: .34, duration: h, immediateRender: false }, arrival)
             .fromTo('.light-shaft', { xPercent: 0, opacity: .15 }, { xPercent: 35, opacity: .02, duration: h, immediateRender: false }, arrival)
             .fromTo('.base-camera', near, { ...field, duration: h, ease: 'power2.inOut', immediateRender: false }, encounter)
+            // On phones this pose lifts the photograph clear of the copy; its lower edge dissolves instead of ending in a line.
+            .fromTo('.field-fade', { opacity: 0 }, { opacity: 1, ease: 'none', duration: h * .55, immediateRender: false }, encounter)
             .fromTo('.foreground-camera', { xPercent: -28, opacity: 1 }, { xPercent: -75, opacity: 0, duration: h, immediateRender: false }, encounter)
             .fromTo('.cool-veil', { opacity: .64 }, { opacity: .22, duration: h, immediateRender: false }, encounter)
             .fromTo('.dark-veil', { opacity: .34 }, { opacity: .32, duration: h, immediateRender: false }, encounter)

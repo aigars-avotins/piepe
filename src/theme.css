@@ -1,9 +1,15 @@
 /* One approved cinematic appearance. The retired colour-mode preference has no effect. */
 :root{--bg-primary:#172017;--bg-elevated:#222e21;--bg-card:rgba(36,48,34,.82);--text-primary:#f7f2e7;--text-secondary:#d8ceb8;--accent:#e5ad57;--optical-grade:brightness(1.08) saturate(1.14) sepia(.08) contrast(1) hue-rotate(0deg);--motion-easing:cubic-bezier(.22,1,.36,1);--color-forest:var(--bg-primary);--color-offwhite:var(--text-primary);--color-ivory:var(--accent);--paper:var(--text-primary);--muted:var(--text-secondary);--gold:var(--accent);--line:color-mix(in srgb,var(--text-secondary) 24%,transparent);background:var(--bg-primary);color:var(--text-primary)}
+/* Cormorant Garamond draws the caron of ž, š and č as a narrow spike. These three letters, at unchanged widths,
+   take the wide caron of its own capitals (scripts/caron-font.mjs). Separate files: the CSP admits no data: fonts. */
+@font-face{font-family:'Cormorant Caron';font-style:normal;font-weight:400;font-display:swap;src:url('./fonts/cormorant-caron-400-normal.woff2?no-inline') format('woff2');unicode-range:U+010D,U+0161,U+017E}
+@font-face{font-family:'Cormorant Caron';font-style:italic;font-weight:400;font-display:swap;src:url('./fonts/cormorant-caron-400-italic.woff2?no-inline') format('woff2');unicode-range:U+010D,U+0161,U+017E}
 /* Retain the existing warm stage light and native video compositing boundaries. */
 :is(.world,.reading-page,.discovery-stage)::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 0%,rgba(235,180,90,.18),transparent 70%)}
 .environment .media-plane>img,.environment .forest-film,.environment .motion-clip>img,.environment .motion-clip>video,.environment .wide-environment>img,.specimen-photo>img,.raster-grade{filter:var(--optical-grade)}
-.reading-page{background:var(--bg-primary);color:var(--text-secondary)}.reading-header,.reading-main{position:relative;z-index:2}.reading-page .reading-header{background:linear-gradient(105deg,var(--bg-elevated),transparent)}
+.reading-page{background:var(--bg-primary);color:var(--text-secondary)}.reading-header,.reading-main{position:relative;z-index:2}
+/* Pages that are read carry a smaller, fainter glow: it lights the top of the page without tinting the text. */
+.reading-page::before{background:radial-gradient(ellipse 75% 62% at 50% -6%,rgba(235,180,90,.1),rgba(235,180,90,.055) 38%,rgba(235,180,90,.018) 70%,transparent)}
 .discovery-stage::before{z-index:0}.discovery-copy,.specimen-caption{z-index:1}
 .world>main,.world>footer{position:relative;z-index:2}
 @media(max-width:699px){footer{flex-wrap:wrap}}

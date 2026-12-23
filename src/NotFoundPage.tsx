@@ -6,6 +6,7 @@ import { fieldNotesPath, wallpapersPath } from './forestPaths'
 import { releaseVersion, releaseMilestone } from './release'
 import { DocumentHead } from './documentHead'
 import { AttentionLight, SiteMenu } from './SiteChrome'
+import Arrow from './Arrow'
 
 // One static document answers every unknown URL, so both languages share it:
 // the address alone cannot say which visitor arrived.
@@ -30,7 +31,7 @@ export function renderNotFoundDocument(stylesheets: string[], fonts: string[], c
           <p className="reading-label">{t.label}</p>
           <h1 id={`not-found-${locale}`}>{t.heading}</h1>
           <p className="reading-lead">{t.body}</p>
-          <p className="not-found-home"><SiteLink href={localePath(locale)}>{t.home}<span aria-hidden="true"> ↗</span></SiteLink></p>
+          <p className="not-found-home"><SiteLink href={localePath(locale)}>{t.home} <Arrow /></SiteLink></p>
           <nav aria-label={t.navigation}><SiteLink href={readingPath(locale)}>{t.guide}</SiteLink><SiteLink href={fieldNotesPath(locale)}>{t.notes}</SiteLink><SiteLink href={wallpapersPath(locale)}>{t.wallpapers}</SiteLink></nav>
         </section> })}
       </main>

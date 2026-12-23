@@ -157,7 +157,7 @@ export function bindTimeCapsule(section:HTMLElement) {
   let pending:number|undefined
   const apply=(value:number)=>{
     const progress=Math.max(0,Math.min(100,value)),position=progress/100*3,lower=Math.floor(position),fraction=position-lower,current=Math.round(position)
-    range.value=String(progress);section.dataset.stage=String(current)
+    range.value=String(progress);section.style.setProperty('--time-progress',`${progress}%`);section.dataset.stage=String(current)
     const text=`${Math.round(progress)}% · ${stories[current].dataset.title}`;range.setAttribute('aria-valuetext',text);output.value=stories[current].dataset.title!
     section.querySelector('[data-time-composite]')!.setAttribute('aria-labelledby',`time-stage-${current}-title time-caption-${current}`)
     loading.hidden=true;range.removeAttribute('aria-busy')
@@ -182,7 +182,7 @@ export function bindTimeCapsule(section:HTMLElement) {
       loading.hidden=failed;range.setAttribute('aria-busy',String(!failed))
     }
   }
-  const update=(value:number)=>{revealDeferredImages(view);pending=Math.max(0,Math.min(100,value));range.value=String(pending);range.setAttribute('aria-valuetext',`${Math.round(pending)}% · ${loading.textContent}`);loading.hidden=false;settle()}
+  const update=(value:number)=>{revealDeferredImages(view);pending=Math.max(0,Math.min(100,value));range.value=String(pending);section.style.setProperty('--time-progress',`${pending}%`);range.setAttribute('aria-valuetext',`${Math.round(pending)}% · ${loading.textContent}`);loading.hidden=false;settle()}
   const near=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){revealDeferredImages(view);near.disconnect()}},{rootMargin:'240px'})
   near.observe(view)
   section.addEventListener('raster:ready',settle,options);section.addEventListener('raster:state',settle,options)

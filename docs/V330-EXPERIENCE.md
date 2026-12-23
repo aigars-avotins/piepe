@@ -1,6 +1,6 @@
 # PIE.PE 3.3 — what changed and why
 
-Scope: the [3.3 Awwwards readiness brief](V330-AWWWARDS-TASK.md). Baseline: 3.2.0 (`0b10d28`); the first part of 3.3 (`9b89b3b`, `93adcdd`) was merged into `main` and is live. This branch is not merged or deployed. Every push to `main` deploys to production through Cloudflare Workers Builds, so merging is the release step. Test results and limits are in [V330-QA](V330-QA.md); the submission material is in [V330-AWWWARDS-SUBMISSION](V330-AWWWARDS-SUBMISSION.md).
+Scope: the [3.3 Awwwards readiness brief](V330-AWWWARDS-TASK.md). Baseline: 3.2.0 (`0b10d28`); the first part of 3.3 (`9b89b3b`, `93adcdd`) was merged into `main` and is live. 3.3 is live since December 2026. Every push to `main` deploys to production through Cloudflare Workers Builds, so merging is the release step. Test results and limits are in [V330-QA](V330-QA.md); the submission material is in [V330-AWWWARDS-SUBMISSION](V330-AWWWARDS-SUBMISSION.md).
 
 The creative stance of [3.2](V320-AWWWARD-CANDIDATE.md) is unchanged: restraint, native scrolling, no scroll hijack, no WebGL or particle engine, no new framework, the film never pauses for a lesson, sound is never required. No film was regenerated, re-encoded or replaced; every published film and matched frame keeps its hash.
 
@@ -74,6 +74,40 @@ The one idea — attention as a small, movable light — now recurs instead of b
 - Web manifest: description, language, scope, a maskable icon and two screenshots.
 - Headers: `Cross-Origin-Opener-Policy` and `Cross-Origin-Resource-Policy` added (social images opt out so other sites can embed them). `Strict-Transport-Security` was **not** added: production already sends it from the Cloudflare zone (`max-age=2592000`), and a second copy would duplicate the header. Raising it to one year is a zone setting for the owner.
 
+## Design audit, 23 December 2026
+
+A second look at the live site, page by page, at 320 to 2560 px wide and in both languages. The stance is unchanged and no film was touched. Measurements and tests are in [V330-QA](V330-QA.md#design-audit-23-december-2026).
+
+### Defects found and fixed
+
+| Where | What was wrong | Now |
+|---|---|---|
+| Share images | **Every title on the live images was a row of empty boxes.** The font system the image library uses on Linux cannot read the site's web fonts, and the build machine has no other font to fall back on; a Mac hides this by using a system font. | The build unpacks the fonts for the image library, checks that each family really draws, and stops if it does not. |
+| Links pressed early | **A link pressed while the letters, the images or the page's code were still arriving stopped half-way**, often thousands of pixels short. To measure the page, the scroll library jumps to the top and back, and that ends the browser's smooth scroll; on a phone it would stop a flick too. | The page is measured where it stands (nothing here is pinned, so the jump had no purpose). One line in `useForestMotion.ts`. |
+| X-ray, home and guide | All three stories stood open until the code ran, then two closed and the page shrank by about 600 px on a phone, under the reader. | One story is open from the first paint. Without scripts all three stay open, and if the code never arrives each point still opens its story as a plain link. |
+| Hero, upright tablets | The invitation on the fungus lay partly outside the screen. | It moves onto the part of the photograph that is still in view. |
+| Hero, smallest phones | The trail control covered the invitation's mark at 320×568. | The mark is free and its words stand above it. |
+| Encounter | On phones the photograph ended in a straight edge behind the copy; from 1920 px a strip of its left edge was uncovered. | The foot dissolves; the camera travels only as far as the photograph reaches. |
+| Chapters | Vertical line under the menu; hard bands where sections met the film; the chapter numbers and that line fell to between 1.3 and 3.9 : 1 against bright frames (4.5 is needed). | Clear of the controls (absent on phones), sections part as a dissolve, and every line passes at six sizes. |
+| Sound control | Still lay over the first words of paragraphs on phones, and over the field note. | Sound and trails are one pair in the lower right corner, and a link to a film chapter stops where no word lies under them; in the field note the control sits by the photograph. |
+| Field note, phones | The photograph began below a dark band. | It reaches the top of the screen and fades into the page. |
+| Portal, phones and tablets | The title crossed the fungus; a dark ellipse stood behind the thread. | The title sits above the fungus; the shade is wide and soft. |
+| Reading pages | Header in a visible box; citations alone on a line; arrows touching their words; links and arrows in Arial; pages from 700 to 1300 px wide each had a different margin, and on phones the home page's logo stood 4 px left of every other page's. | One header, one arrow, one margin shared by the logo, the text and the footer. |
+| About | Said sound starts only on request and that the site remembers only the introduction. Neither was true. | Both statements describe what the site does. |
+| Text under 12 px | Labels, captions and numbers in several places. | 12 px is the floor everywhere. |
+| Pictures in `/images/` | Asked for again on every page view: the folder had no caching rule. | Kept for a day, like the films, the wallpapers and the share images. |
+
+### Design changes
+
+- **Light falls off like light.** Every shade behind copy now fades in eased steps from two shared tokens (`--shade-falloff`, `--dissolve`), so no paragraph sits on a visible shape. *Alternative:* a solid panel behind copy; rejected because it hides the film.
+- **The reading pages open in the forest.** The guide, the notes index, the six notes and About begin with a still from the site's own imagery that dissolves into the page. It is decorative, one file per page, and the page is complete without it. *Alternative:* text only, as before.
+- **A place for each field note.** Each note has its own still, repeated as a small crop on its card in the index and on its share image. The stills follow the note's motif (birches in mist, sun through an oak, rings, moss on dead wood, drops on moss) rather than its species; the one fungus close-up, the rings of note 004, is used as a texture, and every note still says that its images are AI-made and no evidence for identification. Line drawings were tried first and withdrawn: photographs only has been the rule since 2.5.8.2. *Alternative:* notes without pictures, as before.
+- **The films as a storyboard.** About shows one frame of each of the ten films beside its description.
+- **Latvian letters.** The serif draws a narrow caron that reads as an apostrophe at display size. `ž`, `š` and `č` now carry the wide caron of the same typeface's capitals, in a 1 KB font per style that changes no word's width. *Alternative:* keep the typeface's own form by removing `Cormorant Caron` from `--serif`.
+- **Layout.** "What is a bracket fungus?" is a spread, question left and answer right. Wallpaper previews keep their true proportions and stand at one height. Above 2,224 px the margins grow, so header, film copy, sections and footer keep one edge.
+- **One light on every control.** The cross-section and deadwood sliders carry the site's small light along a hairline; high-contrast modes keep the system control.
+- **The home page ends on its own thought.** Its footer repeated the headline of chapter 03; it now answers it.
+
 ## Deliberately left alone
 
 - **The films and their matched frames.** The hero stills stay JPEG frames cut from the films; converting them was not worth the risk to frame continuity.
@@ -84,7 +118,7 @@ The one idea — attention as a small, movable light — now recurs instead of b
 
 ## Before and after
 
-Pairs are in `docs/qa/v330/before/` and `docs/qa/v330/after/` with the same file names.
+Pairs are in `docs/qa/v330/before/` and `docs/qa/v330/after/` with the same file names. They show 3.3 as first finished, before the title over the film (22 December 2026) and the design audit (23 December 2026).
 
 | View | Before (3.2.0) | After (3.3) |
 |---|---|---|

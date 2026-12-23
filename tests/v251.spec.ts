@@ -145,6 +145,8 @@ for (const [width, height] of [[1512, 982], [1440, 900], [390, 844], [390, 664]]
     await expect(page.locator('.wide-environment')).toHaveCSS('opacity', '1')
     await page.reload()
     await expect(page.locator('.world')).not.toHaveClass(/prerendered/)
+    // The browser first travels to the address itself. A press within its first two frames, faster than any hand, would lose to that.
+    await expect(page.locator('.wide-environment')).toHaveCSS('opacity', '1')
     await page.evaluate(() => (document.querySelector('.brand') as HTMLElement).click())
     await singleForest(page)
     const other = locale === 'lv' ? 'en' : 'lv'
